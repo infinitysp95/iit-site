@@ -1,8 +1,8 @@
 // ==UserScript==
 // @name         IIT Lite
 // @namespace    illy-general-phone
-// @version      1.0.18
-// @description  IIT Lite (ISP Illy Tools), the phone bundle for Illyriad (menu at the lower left, floating chat): Illy menu, CitySend (save and send city trades), HubSend (Trade Hub trades), PrestigeSend (send resources in a chosen split), CityGrid, MapNotes, CheckDistance and UI (black and gray page theme). No city lists or account names are included: the scripts read the cities of whichever account is logged in. Install only this one.
+// @version      1.0.20
+// @description  IIT Lite (ISP Illy Tools): the fast, lightweight toolkit for Illyriad on your phone. Powerful trade modules, handy map and city helpers and a clean, themed menu, all in one easy install. It works with whichever account you log in to. Install only this one.
 // @match        https://elgea.illyriad.co.uk/*
 // @exclude      https://elgea.illyriad.co.uk/Account/*
 // @grant        none
