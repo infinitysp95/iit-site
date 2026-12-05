@@ -38,7 +38,7 @@
   @keyframes pulse{50%{opacity:.35}}
   h1{margin:18px 0 4px;font-weight:300;font-size:clamp(34px,7vw,56px);line-height:1.08;letter-spacing:.03em;white-space:nowrap;
     background:linear-gradient(100deg,var(--bold) 0%,var(--cyan) 60%,var(--violet) 100%);-webkit-background-clip:text;background-clip:text;color:transparent;filter:drop-shadow(0 0 18px rgba(45,226,230,.35))}
-  .intro{width:min(34rem,100%);margin:0 0 18px;text-align:center}.intro h2{margin:0 0 8px;font:600 13px/1.4 var(--mono);letter-spacing:.24em;text-transform:uppercase;color:var(--cyan)}.intro .warn{margin:12px auto 0;max-width:30rem;padding:8px 12px;border:1px solid rgba(240,207,128,.45);border-radius:4px;background:rgba(240,207,128,.07);font-size:12.5px;line-height:1.5;color:var(--gold);opacity:1}.intro .warn b{letter-spacing:.12em;text-transform:uppercase;font:600 11px var(--mono)}.intro p{margin:0;font-size:14px;line-height:1.6;color:var(--text);opacity:.88}
+  .intro{width:min(34rem,100%);margin:0 0 18px;text-align:center}.intro h2{margin:0 0 8px;font:600 13px/1.4 var(--mono);letter-spacing:.24em;text-transform:uppercase;color:var(--cyan)}.intro .promo b{color:var(--bold)}.intro .warn{margin:12px auto 0;max-width:30rem;padding:8px 12px;border:1px solid rgba(240,207,128,.45);border-radius:4px;background:rgba(240,207,128,.07);font-size:12.5px;line-height:1.5;color:var(--gold);opacity:1}.intro .warn b{letter-spacing:.12em;text-transform:uppercase;font:600 11px var(--mono)}.intro p{margin:0;font-size:14px;line-height:1.6;color:var(--text);opacity:.88}
   /* the bundles as a carousel of panels: swipe, arrows or dots */
   .car{position:relative;width:min(36rem,100%);min-width:0;flex:none;display:flex;flex-direction:column}.car .nav{order:-1;margin:0 0 6px}
   .track{position:relative;width:100%}
@@ -52,6 +52,7 @@
   /* back and forth arrows stay at the vertical centre of the screen while the page scrolls */
   .nav button{position:fixed;top:50%;margin-top:-17px;z-index:20;backdrop-filter:blur(4px)}
   #prev{left:max(8px,calc(50% - 18rem - 52px))}#next{right:max(8px,calc(50% - 18rem - 52px))}
+  .legal{width:min(34rem,100%);margin:26px auto 8px;padding-top:14px;border-top:1px solid var(--line);color:var(--muted);font-size:11.5px;line-height:1.55;position:relative;z-index:2}.legal h3{margin:0 0 8px;font:600 11px/1.4 var(--mono);letter-spacing:.2em;text-transform:uppercase;color:var(--baby)}.legal p{margin:0 0 8px}.legal b{color:var(--text);font-weight:600}
   .btn.off{animation:none;opacity:.55;cursor:default;pointer-events:none;color:var(--muted);box-shadow:none}
   .sub{margin:0;font:500 12px/1.5 var(--mono);letter-spacing:.14em;color:var(--baby);text-transform:uppercase}
   .desc{margin:14px 0 0;font-size:14px;line-height:1.6;color:var(--text);opacity:.88}
@@ -84,7 +85,7 @@
 <div class="veil"></div>
 
 <main class="wrap">
-  <header class="intro"><h2>IIT Downloads</h2><p>I built these tools for my own play and found them useful enough to share a selection with the Illyriad community.</p><p class="warn"><b>Disclaimer:</b> these tools assume a solid working knowledge of Illyriad and are built for experienced players. They are not intended for new players, who are better served learning the game first.</p></header>
+  <header class="intro"><h2>IIT Downloads</h2><p class="promo"><b>Built for my own strategic play, now shared with the Illyriad community.</b> Durctools showed us what a good tool can do, and the community has more we love. IIT puts the ones I depend on in one toolkit, behind one menu, so you are not hunting down and updating dozens of scripts. <b>Presenting IIT.</b></p><p class="warn"><b>Disclaimer:</b> these tools assume a solid working knowledge of Illyriad and are built for experienced players. They are not intended for new players, who are better served learning the game first.</p></header>
   <div class="car" id="car"><div class="track" id="track">
   <canvas id="ring" aria-hidden="true"></canvas>
   <section class="panel">
@@ -99,7 +100,7 @@
       <li><b>City Grid</b> Theme-centered City Grid. Credit to <a href="https://bazoon.town/r/userscripts/" target="_blank" rel="noopener">Bazoon</a>, whose Town Dropdown Rework started the idea; his standalone version is on his page.</li>
       <li><b>Map Tools</b> Show 5-square and 10-square radius boundaries on the map, keep notes on every square, and check the distance from any square to all your cities.</li>
       <li><b>Pin Spells</b> Pin your favourite spells to the top of the Cast Spell page. Credit to <a href="https://bazoon.town/r/userscripts/" target="_blank" rel="noopener">Bazoon</a> for the original Magic Pinning; his standalone version is on his page.</li>
-      <li><b>Marauder Calculator</b> v3 of Marauder Calculator from shorty, ahem, I mean Bolism, directly integrated into the game.</li>
+      <li><b>Marauder Calculator</b> v3 of Marauder Calculator from shorty, ahem, I mean Bolism, directly integrated into the game. Included in collaboration with Bolism and with his permission.</li>
     </ul>
     <div class="stats">
       <span>Version</span><b id="ver">1.0.18</b>
@@ -121,11 +122,12 @@
     <p class="sub">ISP Illy Tools &middot; Desktop Bundle</p>
     <p class="desc">The public release of the full toolkit for Illyriad on your computer, with the same dark theme and every tool of IIT Lite.</p>
     <ul class="feat">
+      <li><b>Dashboard</b> Your cities, trades and records on one page. Arrives with the release.</li>
       <li><b>Dark-Themed UI</b> Eight themes, with the Settings page resizable by its edges.</li>
       <li><b>Trade Send, Hub Send and Prestige Send</b> Send saved trades from a city or the hubs, and split resources by percentage.</li>
       <li><b>Pop Requirements</b> The population each city needs, with a copy button for Excel.</li>
       <li><b>Mail Search, City Grid and Map Tools</b> Search your mail, theme-centered City Grid and radius boundaries on the map.</li>
-      <li><b>Pin Spells and Marauder Calculator</b> Pin spells on the Cast Spell page and calculate marauder defence.</li>
+      <li><b>Pin Spells and Marauder Calculator</b> Pin spells on the Cast Spell page and calculate marauder defence. The Marauder Calculator is included in collaboration with Bolism and with his permission.</li>
     </ul>
     <div class="stats">
       <span>Version</span><b>1.0.0</b>
@@ -138,6 +140,15 @@
   </div>
   <div class="nav"><button type="button" id="prev" aria-label="Previous">&lsaquo;</button><div class="dots" id="dots"><i class="on"></i><i></i></div><button type="button" id="next" aria-label="Next">&rsaquo;</button></div>
   </div>
+  <footer class="legal">
+    <h3>License</h3>
+    <p><b>Grant.</b> The author grants you a limited, non-exclusive, non-transferable, revocable license to install and use IIT (the &ldquo;Software&rdquo;) for your own personal, non-commercial use in connection with your own Illyriad account.</p>
+    <p><b>Restrictions.</b> Except as expressly permitted above, you may not copy, redistribute, publish, host, sell, rent, lease, sublicense or otherwise make the Software, or any part of it, available to any third party, whether in original or modified form, and you may not use it for any commercial purpose. All rights not expressly granted are reserved by the author.</p>
+    <p><b>No sale or resale.</b> The Software is made available free of charge. It may not be sold or resold, in whole or in part, nor offered in exchange for payment, donation, subscription or any other consideration, nor bundled with, or made a condition of, any product or service for which a fee is charged.</p>
+    <p><b>Third-party components.</b> Components of the Software that originate with other authors, including the Marauder Calculator by Bolism, are included in collaboration with, and with the permission of, those authors. Their rights remain with them, and the license above does not extend to them beyond the use described in it.</p>
+    <p><b>Disclaimer of warranty and liability.</b> The Software is provided &ldquo;as is&rdquo; and &ldquo;as available&rdquo;, without warranty of any kind, express or implied, including any warranty of merchantability, fitness for a particular purpose or non-infringement. To the fullest extent permitted by law, the author shall not be liable for any claim, damage or loss, including any action taken against an account, arising from or in connection with the Software or its use. You use the Software at your own risk and remain responsible for compliance with the rules of the game.</p>
+    <p><b>No affiliation.</b> The Software is an independent project. It is not affiliated with, endorsed by or sponsored by the owners or operators of Illyriad, whose names and marks remain their property.</p>
+  </footer>
 </main>
 
 <script>
