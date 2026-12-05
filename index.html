@@ -192,7 +192,8 @@
   const NORMAL = [206, 212, 224];                     // the "normal" state: neutral gray-white, 1 particle in 20 (probability 0.05)
 
   // ---- Enter portal: the tunnel speeds up, the core grows until it floods the screen, then the page opens PORTAL_URL ----
-  const PORTAL_URL = '';   // set this to the page the portal opens (for example 'iit/'); empty = the animation runs and returns
+  const PORTAL_URL = '';   // the page the portal opens; empty = the animation runs and returns with 'Denied: Energy Not High Enough'
+  const PORTAL_TARGET = location.protocol === 'file:' ? 'infinitysp_download.html' : 'iit/';   // the download page (on the site it is iit/index.html)
   let entering = false, enterT = 0;
   const enterBtn = document.getElementById('enter'), veil = document.getElementById('veil');
   function enterPortal() {
@@ -201,7 +202,7 @@
     veil.style.setProperty('--vx', (cx / W * 100).toFixed(1) + '%'); veil.style.setProperty('--vy', (cy / H * 100).toFixed(1) + '%');
     document.body.classList.add('entering');
     setTimeout(() => {
-      if (PORTAL_URL) { location.href = PORTAL_URL; return; }
+      if (PORTAL_URL || PORTAL_TARGET) { location.href = PORTAL_URL || PORTAL_TARGET; return; }
       document.body.classList.remove('entering'); entering = false;
       const old = enterBtn.innerHTML; enterBtn.textContent = 'Denied: Energy Not High Enough';
       setTimeout(() => { enterBtn.innerHTML = old; }, 2600);

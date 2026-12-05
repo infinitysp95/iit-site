@@ -1,0 +1,143 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>IIT Downloads</title>
+<style>
+  /* Same look as the home page: navy page, glass panels with a faint cyan grid and glow, matrix rain, tunnel behind */
+  :root{--page:#060a12;--line:#1c3350;--edge:#1f4a6e;--text:#d6e6f7;--bold:#eaf3ff;--muted:#7f95ad;--cyan:#2de2e6;--baby:#b8e3fb;--violet:#a66bff;--gold:#f0cf80;
+    --font:'Segoe UI',Arial,sans-serif;--mono:"Cascadia Mono","Consolas","SFMono-Regular",monospace}
+  *{box-sizing:border-box}
+  html,body{margin:0;min-height:100%;color:var(--text);font:13px/1.5 var(--font)}
+  body{background:
+      radial-gradient(900px 520px at 78% -8%,#10223d,transparent 62%),
+      linear-gradient(rgba(45,226,230,.03) 1px,transparent 1px) 0 0/auto 36px,
+      linear-gradient(90deg,rgba(45,226,230,.03) 1px,transparent 1px) 0 0/36px auto,
+      var(--page);background-attachment:fixed;overflow-x:hidden}
+  .rain{position:fixed;inset:0;pointer-events:none;opacity:.5;
+    -webkit-mask-image:radial-gradient(ellipse at 50% 45%,rgba(0,0,0,.18) 0%,#000 62%);mask-image:radial-gradient(ellipse at 50% 45%,rgba(0,0,0,.18) 0%,#000 62%);animation:rain 12s linear infinite}
+  @keyframes rain{to{background-position:0 380px,0 520px}}
+  canvas#q{position:fixed;inset:0;width:100%;height:100%;display:block;pointer-events:none}
+  .vignette{position:fixed;inset:0;pointer-events:none;background:radial-gradient(ellipse at 50% 45%,transparent 50%,rgba(6,10,18,.62) 100%)}
+  /* arriving through the portal: the light that flooded the home page fades away */
+  .veil{position:fixed;inset:0;pointer-events:none;z-index:9;background:radial-gradient(circle at 50% 45%,#fff 0%,#d4f1ff 22%,#6fd6ff 50%,rgba(45,226,230,0) 82%);animation:arrive 1.6s ease-out forwards}
+  @keyframes arrive{0%{opacity:1}100%{opacity:0;visibility:hidden}}
+
+  .wrap{position:relative;z-index:2;min-height:100vh;display:flex;align-items:center;justify-content:center;padding:28px 16px}
+  .panel{position:relative;width:min(34rem,100%);border:1px solid var(--line);border-radius:6px;padding:16px 18px 18px;
+    background:radial-gradient(520px 260px at 85% -10%,rgba(16,34,61,.9),transparent 60%),
+      linear-gradient(rgba(45,226,230,.045) 1px,transparent 1px) 0 0/auto 36px,linear-gradient(90deg,rgba(45,226,230,.045) 1px,transparent 1px) 0 0/36px auto,rgba(6,10,18,.8);
+    box-shadow:0 0 18px rgba(45,226,230,.18),0 4px 14px rgba(0,0,0,.6);-webkit-backdrop-filter:blur(5px);backdrop-filter:blur(5px)}
+  .panel::before,.panel::after{content:"";position:absolute;width:14px;height:14px;border:2px solid var(--cyan);opacity:.85;pointer-events:none}
+  .panel::before{left:-1px;top:-1px;border-right:0;border-bottom:0;border-top-left-radius:6px}
+  .panel::after{right:-1px;bottom:-1px;border-left:0;border-top:0;border-bottom-right-radius:6px}
+  .hd{display:flex;align-items:center;gap:8px;font:600 11px/1 var(--mono);letter-spacing:.2em;color:var(--cyan);text-transform:uppercase}
+  .hd .r{margin-left:auto;color:var(--gold);letter-spacing:.16em;text-shadow:0 0 8px rgba(240,207,128,.6)}
+  .dot{width:7px;height:7px;border-radius:50%;background:var(--cyan);box-shadow:0 0 10px var(--cyan);animation:pulse 2.2s ease-in-out infinite}
+  @keyframes pulse{50%{opacity:.35}}
+  h1{margin:18px 0 4px;font-weight:300;font-size:clamp(34px,7vw,56px);line-height:1.08;letter-spacing:.03em;white-space:nowrap;
+    background:linear-gradient(100deg,var(--bold) 0%,var(--cyan) 60%,var(--violet) 100%);-webkit-background-clip:text;background-clip:text;color:transparent;filter:drop-shadow(0 0 18px rgba(45,226,230,.35))}
+  .sub{margin:0;font:500 12px/1.5 var(--mono);letter-spacing:.14em;color:var(--baby);text-transform:uppercase}
+  .desc{margin:14px 0 0;font-size:14px;line-height:1.6;color:var(--text);opacity:.88}
+  .stats{display:grid;grid-template-columns:auto 1fr;gap:4px 14px;margin:16px 0 0;padding-top:12px;border-top:1px solid var(--line);font:500 11px/1.5 var(--mono);letter-spacing:.14em;text-transform:uppercase;color:var(--muted)}
+  .stats b{font-weight:600;letter-spacing:.06em;color:var(--bold)}
+  .go{color:var(--gold)!important;text-shadow:0 0 8px rgba(240,207,128,.5)}
+  .btn{display:block;width:100%;margin-top:18px;padding:12px 14px;font:600 13px/1 var(--font);letter-spacing:.24em;text-transform:uppercase;text-align:center;text-decoration:none;
+    color:var(--cyan);background:linear-gradient(180deg,#12304a,#0b1d31);border:1px solid var(--edge);border-radius:4px;cursor:pointer;
+    box-shadow:0 0 12px rgba(45,226,230,.2);animation:glow 3s ease-in-out infinite;transition:color .15s,border-color .15s}
+  .btn:hover,.btn:focus-visible{color:#fff;border-color:var(--cyan);box-shadow:0 0 22px rgba(45,226,230,.55);outline:0}
+  .btn.ghost{margin-top:10px;animation:none;background:transparent;font-size:11px;padding:9px 12px;color:var(--muted);box-shadow:none}
+  .btn.ghost:hover{color:var(--bold)}
+  @keyframes glow{50%{box-shadow:0 0 22px rgba(45,226,230,.45)}}
+  .steps{margin:16px 0 0;padding:0;list-style:none;counter-reset:s}
+  .steps li{counter-increment:s;position:relative;padding:5px 0 5px 30px;font-size:13px;color:var(--text);opacity:.9}
+  .steps li::before{content:counter(s);position:absolute;left:0;top:4px;width:20px;height:20px;border:1px solid var(--edge);border-radius:50%;font:600 11px/18px var(--mono);text-align:center;color:var(--cyan)}
+  .steps a{color:var(--baby)}
+  @media (prefers-reduced-motion:reduce){.rain,.dot,.btn,.veil{animation:none}.veil{opacity:0}}
+</style>
+</head>
+<body>
+<div class="rain" id="rain"></div>
+<canvas id="q"></canvas>
+<div class="vignette"></div>
+<div class="veil"></div>
+
+<main class="wrap">
+  <section class="panel">
+    <div class="hd"><span class="dot"></span>Portal Open<span class="r">Access Granted</span></div>
+    <h1>IIT Lite</h1>
+    <p class="sub">ISP Illy Tools &middot; Phone Bundle</p>
+    <p class="desc">The Illy tools for the phone: the Illy menu at the lower left, a floating chat, CitySend, HubSend, PrestigeSend, CityGrid and MapNotes for Illyriad.</p>
+    <div class="stats">
+      <span>Version</span><b id="ver">1.0.18</b>
+      <span>Works On</span><b>elgea.illyriad.co.uk</b>
+      <span>Needs</span><b>Tampermonkey</b>
+      <span>Updates</span><b class="go">Automatic</b>
+    </div>
+    <ol class="steps">
+      <li>Install <a href="https://www.tampermonkey.net/" target="_blank" rel="noopener">Tampermonkey</a> in your browser, if you do not have it yet.</li>
+      <li>Press Install IIT Lite below and confirm in Tampermonkey.</li>
+      <li>Open Illyriad and reload the page.</li>
+    </ol>
+    <a class="btn" id="dl" href="https://infinitysp.net/iit/IIT_Lite.user.js">Install IIT Lite</a>
+    <a class="btn ghost" id="back" href="index.html">&lsaquo; Back to Portal</a>
+  </section>
+</main>
+
+<script>
+(() => {
+  'use strict';
+  const TAU = Math.PI * 2, reduce = matchMedia('(prefers-reduced-motion: reduce)').matches;
+  const clamp = (v, a, b) => Math.max(a, Math.min(b, v)), frac = x => x - Math.floor(x), mix = (a, b, t) => a + (b - a) * t;
+  const smooth = (a, b, x) => { const t = clamp((x - a) / (b - a), 0, 1); return t * t * (3 - 2 * t); };
+
+  // the Matrix rain of the Illy menu: two layers of falling glyph columns as SVG tiles, scrolled by CSS
+  const GLYPHS = 'ｱｲｳｴｵｶｷｸｹｺｻｼｽｾｿﾀﾁﾂﾃﾄﾅﾆﾇﾈﾉﾊﾋﾌﾍﾎ0123456789αβγδεζηθικλμνξπρστφχψωΓΔΘΛΞΠΣΦΨΩ';
+  function rainTile(w, h, cols, rows, seed, fill, kk) {
+    let n = seed; const r = () => (n = (n * 9301 + 49297) % 233280) / 233280; let out = '';
+    for (let col = 0; col < cols; col++) {
+      const x = Math.round((col + .5) * w / cols), start = Math.floor(r() * rows * .4), len = 4 + Math.floor(r() * (rows - 4 - start));
+      for (let k = 0; k < len; k++) {
+        const y = Math.round((start + k + 1) * h / (rows + 1)), op = ((.12 + .88 * (k + 1) / len) * kk).toFixed(2);
+        out += '<text x="' + x + '" y="' + y + '" fill="' + fill + '" fill-opacity="' + op + '">' + GLYPHS[Math.floor(r() * GLYPHS.length)] + '</text>';
+      }
+    }
+    return 'url("data:image/svg+xml,' + encodeURIComponent('<svg xmlns="http://www.w3.org/2000/svg" width="' + w + '" height="' + h + '" font-family="monospace" font-size="11" text-anchor="middle">' + out + '</svg>') + '")';
+  }
+  const rain = document.getElementById('rain');
+  rain.style.backgroundImage = rainTile(192, 380, 6, 28, 7, '#f0cf80', .85) + ',' + rainTile(264, 520, 8, 38, 23, '#f0cf80', .85);
+  rain.style.backgroundSize = '192px 380px,264px 520px';
+
+  // the tunnel, as on the home page: pale blue rings that carry standing-wave modes, drifting toward you
+  const c = document.getElementById('q'), g = c.getContext('2d');
+  let W, H, dpr, Rmax;
+  function resize() { dpr = Math.min(devicePixelRatio || 1, 2); W = innerWidth; H = innerHeight; c.width = Math.round(W * dpr); c.height = Math.round(H * dpr); g.setTransform(dpr, 0, 0, dpr, 0, 0); Rmax = Math.hypot(W, H) * .72; }
+  addEventListener('resize', resize); resize();
+  const FAR = [165, 200, 255], NEAR = [186, 225, 255], t0 = performance.now();
+  const rad = u => 6 + (Rmax - 6) * Math.pow(u, 2.6), vis = u => smooth(0, .07, u) * (1 - smooth(.86, 1, u));
+  function draw() {
+    const t = reduce ? 4 : (performance.now() - t0) / 1000;
+    g.clearRect(0, 0, W, H); g.globalCompositeOperation = 'lighter';
+    const cx = W / 2, cy = H * .45, N = 60, flow = t * .03;
+    for (let i = 0; i < N; i++) {
+      const u = frac(i / N + flow), r = rad(u), v = vis(u); if (v < .01) continue;
+      const tw = u * 5.2 + t * .2, a3 = .06 + .02 * Math.sin(t * .35 + i * .1), segs = Math.round(clamp(r * .9, 56, 240));
+      const col = [mix(FAR[0], NEAR[0], u), mix(FAR[1], NEAR[1], u), mix(FAR[2], NEAR[2], u)], al = .5 * v * (.18 + .62 * Math.pow(u, .6));
+      g.beginPath();
+      for (let k = 0; k <= segs; k++) { const ph = k / segs * TAU, rr = r * (1 + a3 * Math.cos(3 * (ph - tw))); const x = cx + rr * Math.cos(ph), y = cy + rr * Math.sin(ph); k ? g.lineTo(x, y) : g.moveTo(x, y); }
+      g.closePath(); g.lineWidth = .6 + 2.2 * u; g.strokeStyle = 'rgba(' + col.map(Math.round).join(',') + ',' + (al * .85).toFixed(3) + ')'; g.stroke();
+    }
+    const cr = Math.min(W, H) * .2, gr = g.createRadialGradient(cx, cy, 0, cx, cy, cr);
+    gr.addColorStop(0, 'rgba(255,255,255,.9)'); gr.addColorStop(.1, 'rgba(235,248,255,.6)'); gr.addColorStop(.35, 'rgba(235,248,255,.16)'); gr.addColorStop(1, 'rgba(235,248,255,0)');
+    g.fillStyle = gr; g.fillRect(cx - cr, cy - cr, cr * 2, cr * 2);
+    requestAnimationFrame(draw);
+  }
+  requestAnimationFrame(draw);
+
+  // the version shown is the one the script file itself reports
+  fetch('https://infinitysp.net/iit/IIT_Lite.user.js', { cache: 'no-store' }).then(r => r.text()).then(x => { const m = /@version\s+(\S+)/.exec(x); if (m) document.getElementById('ver').textContent = m[1]; }).catch(() => {});
+})();
+</script>
+</body>
+</html>
