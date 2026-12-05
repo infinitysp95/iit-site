@@ -1,7 +1,7 @@
 // ==UserScript==
 // @name         IIT Public
 // @namespace    illy-general
-// @version      1.1.18
+// @version      1.1.19
 // @description  IIT (ISP Illy Tools) Public Bundle for Illyriad: Illy menu, CitySend (save and send city trades), HubSend (Trade Hub trades), PrestigeSend (send resources in a chosen split), CityGrid, MapNotes (World Map circles and notes), CheckDistance, Dashboard (the floating City Dashboard) and UI (black and gold page theme). No city lists or account names are included: the scripts read the cities of whichever account is logged in. Install only this one.
 // @match        https://elgea.illyriad.co.uk/*
 // @exclude      https://elgea.illyriad.co.uk/Account/*

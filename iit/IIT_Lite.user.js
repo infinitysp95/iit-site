@@ -1,8 +1,8 @@
 // ==UserScript==
 // @name         IIT Lite
 // @namespace    illy-general-phone
-// @version      1.0.20
-// @description  IIT Lite (ISP Illy Tools): the fast, lightweight toolkit for Illyriad on your phone. Powerful trade modules, handy map and city helpers and a clean, themed menu, all in one easy install. It works with whichever account you log in to. Install only this one.
+// @version      1.0.21
+// @description  IIT Lite (ISP Illy Tools): the fast, lightweight toolkit for Illyriad on your phone. A dark-themed UI with eight themes, Trade Send from your cities and the Trade Hubs, Prestige Send, City Grid, Map Tools (radius boundaries, square notes and distance checks), Pin Spells and the Marauder Calculator, all behind one clean menu. Credit to Bazoon for the original Pin Spells and Town Dropdown ideas (standalone versions at https://bazoon.town/r/userscripts/). It works with whichever account you log in to. Install only this one.
 // @match        https://elgea.illyriad.co.uk/*
 // @exclude      https://elgea.illyriad.co.uk/Account/*
 // @grant        none
