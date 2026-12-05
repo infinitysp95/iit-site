@@ -3,8 +3,8 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>infinitySP95</title>
-<meta name="description" content="infinitySP95: a superposition of the eigenstate and the normal state, with the eigenstate at probability 0.95.">
+<title>Welcome to the Infinite Universe</title>
+<meta name="description" content="Welcome to the Infinite Universe: a superposition of the eigenstate and the normal state, with the eigenstate at probability 0.95.">
 <style>
   /* The Dashboard look: navy page, glass panels with a faint cyan grid and glow, cyan accent, 13 px Segoe UI */
   :root{
@@ -27,12 +27,16 @@
   .eq{position:fixed;left:50%;top:11%;transform:translateX(-50%);width:94vw;text-align:center;white-space:nowrap;pointer-events:none;
     font-family:"Cambria Math","Cambria","STIX Two Math","Times New Roman",serif;font-style:italic;font-size:clamp(14px,2.15vw,32px);line-height:1.25;
     color:var(--baby);text-shadow:0 0 22px rgba(45,226,230,.55);mix-blend-mode:screen}
-  .eq div{position:absolute;left:0;right:0;opacity:0;animation:eqfade 18s ease-in-out infinite}
-  .eq .e2{animation-delay:9s}
+  .eq div{position:absolute;left:0;right:0;top:-2.5em;height:5em;line-height:5em;opacity:0;animation:eqfade 63s ease-in-out infinite}
+  .eq .e2{animation-delay:9s}.eq .e3{animation-delay:18s}.eq .e4{animation-delay:27s}.eq .e5{animation-delay:36s}.eq .e6{animation-delay:45s}.eq .e7{animation-delay:54s}
+  .eq .ov{border-top:1px solid currentColor;padding:0 .12em;margin-left:.04em}
   .eq small{display:block;margin-top:10px;font:500 11px/1 var(--mono);font-style:normal;letter-spacing:.24em;text-transform:uppercase;color:var(--cyan)}
-  @keyframes eqfade{0%{opacity:0;filter:blur(8px);transform:translateY(8px)}14%{opacity:.34;filter:blur(0);transform:translateY(0)}38%{opacity:.34;filter:blur(0)}50%,100%{opacity:0;filter:blur(8px);transform:translateY(-8px)}}
+  .eq .fr{display:inline-flex;flex-direction:column;vertical-align:middle;text-align:center;margin:0 .12em}.eq .fr b{font-weight:400;padding:0 .25em;line-height:1.2}.eq .fr b:first-child{border-bottom:1px solid currentColor}
+  @keyframes eqfade{0%{opacity:0;filter:blur(8px);transform:translateY(8px)}4%{opacity:.34;filter:blur(0);transform:translateY(0)}10.9%{opacity:.34;filter:blur(0)}14.3%,100%{opacity:0;filter:blur(8px);transform:translateY(-8px)}}
   @media (max-width:760px){.eq{top:44%}}
   canvas#q{position:fixed;inset:0;width:100%;height:100%;display:block}
+  canvas.corral{position:fixed;display:block;pointer-events:none;opacity:.95;-webkit-mask-image:radial-gradient(ellipse 50% 50% at 50% 50%,#000 62%,transparent 100%);mask-image:radial-gradient(ellipse 50% 50% at 50% 50%,#000 62%,transparent 100%)}
+  body.entering .corral{opacity:0;transition:opacity .6s}
   .vignette{position:fixed;inset:0;pointer-events:none;background:radial-gradient(ellipse at 60% 42%,transparent 50%,rgba(6,10,18,.62) 100%)}
 
   .panel{position:relative;border:1px solid var(--line);border-radius:6px;padding:14px 16px 16px;
@@ -53,7 +57,7 @@
 
   .hero{position:fixed;left:clamp(16px,5vw,84px);top:50%;transform:translateY(-52%);width:min(35rem,calc(100vw - 32px))}
   .ket{margin:18px 0 10px;font:500 13px/1.5 var(--mono);letter-spacing:.06em;color:var(--baby)}
-  h1{margin:0;font-weight:300;font-size:clamp(30px,4.3vw,62px);line-height:1.08;letter-spacing:.03em;white-space:nowrap;
+  h1{margin:0;font-weight:300;font-size:clamp(28px,3.4vw,50px);line-height:1.12;letter-spacing:.03em;white-space:normal;
     background:linear-gradient(100deg,var(--bold) 0%,var(--cyan) 55%,var(--violet) 100%);-webkit-background-clip:text;background-clip:text;color:transparent;
     filter:drop-shadow(0 0 18px rgba(45,226,230,.35))}
   .meter{margin-top:20px;border-top:1px solid var(--line);padding-top:12px}
@@ -110,9 +114,16 @@
 <body>
 <div class="rain" id="rain"></div>
 <canvas id="q"></canvas>
+<canvas id="corral" class="corral" aria-hidden="true"></canvas>
+<canvas id="corral2" class="corral" aria-hidden="true"></canvas>
 <div class="eq" aria-hidden="true">
-  <div class="e1">i&infin; &part;&Psi;(&xi;,&tau;)/&part;&otimes; = [ &hbar;&#771; &nabla;<sup>&infin;</sup> &oplus; &Lambda;(&psi;) &minus; &#8750; &Omega; ] &Xi; &lang;&Psi;|&thinsp;&sigma;&rang;<small>State Drift</small></div>
-  <div class="e2">&Omega;&#770; &Psi; &otimes; &infin; = ( &kappa; &nabla; &oplus; &Lambda;&#770; ) &#8750; &Xi; &lang;&psi;|&iota;&rang;<small>Static Field</small></div>
+  <div class="e1"><i>i</i>&hbar; <span class="fr"><b>&part;&Psi;(<i>r</i>, <i>t</i>)</b><b>&part;<i>t</i></span> = <i>&Hcirc;</i>&thinsp;&Psi;(<i>r</i>, <i>t</i>)</div>
+  <div class="e2"><i>&Hcirc;</i>&thinsp;&psi;(<i>r</i>) = <i>E</i>&thinsp;&psi;(<i>r</i>)</div>
+  <div class="e3">(&thinsp;<i>i</i>&hbar;&gamma;<sup><i>&mu;</i></sup>&part;<sub><i>&mu;</i></sub> &minus; <i>mc</i>&thinsp;)&thinsp;&psi; = 0</div>
+  <div class="e4"><i>i</i>&hbar; <span class="fr"><b>&part;&psi;</b><b>&part;<i>t</i></b></span> = ( <i>c</i>&thinsp;<b>&alpha;</b>&middot;<b>p</b> + &beta;<i>mc</i><sup>2</sup> )&thinsp;&psi;</div>
+  <div class="e5">&int; &delta;(<i>x</i> &minus; <i>x</i>&prime;)&thinsp;<i>f</i>(<i>x</i>)&thinsp;d<i>x</i> = <i>f</i>(<i>x</i>&prime;)</div>
+  <div class="e6">&lang;&phi;|&psi;&rang; = &int; &phi;<sup>*</sup>(<i>r</i>)&thinsp;&psi;(<i>r</i>)&thinsp;d<sup>3</sup><i>r</i></div>
+  <div class="e7"><i>E</i> = &plusmn; &radic;<span class="ov"><i>p</i><sup>2</sup><i>c</i><sup>2</sup> + <i>m</i><sup>2</sup><i>c</i><sup>4</sup></span></div>
 
 </div>
 <div class="vignette"></div>
@@ -121,7 +132,6 @@
 <section class="panel hero">
   <div class="hd"><span class="dot"></span>Quantum State<span class="r">infinitysp.net</span></div>
   <p class="ket">|&psi;&rang; = &radic;0.95 |eigenstate&rang; + &radic;0.05 |normal&rang;</p>
-  <h1>infinitySP95</h1>
   <div class="meter">
     <div class="row"><span>eigenstate</span><b>P = 0.95</b></div>
     <div class="bar"><i class="e" id="be"></i></div>
@@ -173,11 +183,11 @@
         out += '<text x="' + x + '" y="' + y + '" fill="' + fill + '" fill-opacity="' + op + '">' + GLYPHS[Math.floor(r() * GLYPHS.length)] + '</text>';
       }
     }
-    const svg = '<svg xmlns="http://www.w3.org/2000/svg" width="' + w + '" height="' + h + '" font-family="monospace" font-size="11" text-anchor="middle">' + out + '</svg>';
+    const svg = '<svg xmlns="http://www.w3.org/2000/svg" width="' + w + '" height="' + h + '" font-family="monospace" font-size="28" text-anchor="middle">' + out + '</svg>';
     return 'url("data:image/svg+xml,' + encodeURIComponent(svg) + '")';
   }
   const rain = document.getElementById('rain');
-  rain.style.backgroundImage = rainTile(192, 380, 6, 28, 7, '#f0cf80', .85) + ',' + rainTile(264, 520, 8, 38, 23, '#f0cf80', .85);   // faint yellow-gold, as in the Illy menu
+  rain.style.backgroundImage = rainTile(192, 380, 4, 11, 7, '#f0cf80', .85) + ',' + rainTile(264, 520, 5, 15, 23, '#f0cf80', .85);   // faint yellow-gold, as in the Illy menu
   rain.style.backgroundSize = '192px 380px,264px 520px';
 
   // the probability meters fill in once the page is up
@@ -254,6 +264,7 @@
   const parts = Array.from({ length: 800 }, (_, i) => ({ arm: i % 3, u0: Math.random(), s: Math.random(), j: Math.random() - .5, normal: i % 20 === 0 }));
   const ARM = [[82, 228, 255], [166, 107, 255], [255, 120, 190]];
 
+  const eqEl = document.querySelector('.eq');
   function resize() {
     dpr = Math.min(window.devicePixelRatio || 1, 2);
     W = innerWidth; H = innerHeight;
@@ -404,6 +415,7 @@
     const speed = (reduce ? .12 : 1) * (1 + boost * 2.2);
     cx = W * (W > 760 ? .62 : .5) + (mouse.x - .5) * W * .05;
     cy = H * (W > 760 ? .42 : .5) + (mouse.y - .5) * H * .05;
+    if (eqEl) { eqEl.style.left = cx.toFixed(1) + 'px'; eqEl.style.top = Math.max(60, cy - Math.min(W, H) * .36).toFixed(1) + 'px'; }   // the equations stay centred over the tunnel core, well above the bright light
     const m = Math.min(W, H);
 
     g.globalCompositeOperation = 'source-over';
@@ -429,7 +441,7 @@
     };
 
     // ---- the tunnel: rings that carry standing-wave modes, twisted into a spiral with depth ----
-    const N = 60, flow = t * .04 * speed;
+    const N = 30, flow = t * .04 * speed;   // fewer, brighter rings: the wormhole look
     for (let i = 0; i < N; i++) {
       const u = frac(i / N + flow), r = rad(u), v = vis(u);
       if (v < .01) continue;
@@ -440,15 +452,35 @@
       const col = [mix(FAR[0], NEAR[0], u), mix(FAR[1], NEAR[1], u), mix(FAR[2], NEAR[2], u)];
       if (lt) { const k = Math.min(.85, lt.a * .6); col[0] = mix(col[0], lt.c[0], k); col[1] = mix(col[1], lt.c[1], k); col[2] = mix(col[2], lt.c[2], k); }
       const al = .55 * v * (.18 + .62 * Math.pow(u, .6)) * (1 + (lt ? lt.a * .9 : 0));   // .55: the rings stay soft behind the panels
+      const bend = (1 - u) * (1 - u), ox = -u * u * m * .1, oy = u * u * m * .03 * Math.sin(t * .2);   // nearer rings drift sideways, so the tunnel curves
       g.beginPath();
       for (let k = 0; k <= segs; k++) {
         const ph = k / segs * TAU, rr = r * (1 + a3 * Math.cos(3 * (ph - tw)) + a5 * Math.cos(5 * (ph - tw) + 1.3));
-        const x = cx + rr * Math.cos(ph), y = cy + rr * Math.sin(ph);
+        const x = cx + ox + rr * Math.cos(ph), y = cy + oy + rr * Math.sin(ph);
         k ? g.lineTo(x, y) : g.moveTo(x, y);
       }
       g.closePath();
-      g.lineWidth = (.6 + 2.4 * u) * 3.2; g.strokeStyle = rgba(col, al * .12); g.stroke();   // soft halo
-      g.lineWidth = .6 + 2.2 * u;         g.strokeStyle = rgba(col, al * .85); g.stroke();   // core line
+      g.lineWidth = (.6 + 2.4 * u) * 12;  g.strokeStyle = rgba(col, al * .12); g.stroke();   // wide soft halo
+      g.lineWidth = (.6 + 2.4 * u) * 3.6; g.strokeStyle = rgba(col, al * .16); g.stroke();   // halo
+      g.lineWidth = .7 + 2.4 * u;         g.strokeStyle = rgba(col, al * .95); g.stroke();   // core line
+      g.lineWidth = .5 + .6 * u;          g.strokeStyle = 'rgba(255,255,255,' + (al * .5).toFixed(3) + ')'; g.stroke();   // bright rim
+    }
+
+    // ---- light streaks: curved filaments sweeping along the tunnel wall into the core (the wormhole look) ----
+    for (let i = 0; i < 130; i++) {
+      const a0 = i / 130 * TAU + Math.sin(i * 12.9898) * .4, lenq = .3 + .4 * ((i * 37) % 10) / 10, sp = (.05 + .07 * ((i * 53) % 10) / 10) * speed;
+      const head = frac(i * .618 + t * sp), tail = Math.max(0, head - lenq);
+      const bright = i % 6 === 0, tint = i % 3 === 0 ? [150, 170, 255] : [140, 230, 255];
+      const pt = q => { const r = m * (.04 + 1.05 * Math.pow(1 - q, 1.7)), an = a0 + 1.1 * q + t * .03; return [cx + r * Math.cos(an), cy + r * Math.sin(an)]; };
+      const steps = 9;
+      for (let k = 0; k < steps; k++) {
+        const q0 = tail + (head - tail) * k / steps, q1 = tail + (head - tail) * (k + 1) / steps;
+        if (q1 <= q0) continue;
+        const fade = Math.sin((k + 1) / steps * Math.PI * .5), p0 = pt(q0), p1 = pt(q1);
+        g.strokeStyle = rgba(tint, (bright ? .8 : .38) * fade * (.4 + .6 * head));
+        g.lineWidth = (bright ? 2.8 : 1.1) * (.5 + head);
+        g.beginPath(); g.moveTo(p0[0], p0[1]); g.lineTo(p1[0], p1[1]); g.stroke();
+      }
     }
 
     // ---- spiral arms: three logarithmic arms flowing into the tunnel; 1 particle in 20 is the normal state ----
@@ -549,6 +581,73 @@
     requestAnimationFrame(draw);
   }
   requestAnimationFrame(draw);
+})();
+</script>
+
+<script>
+/* Quantum corral, seen from an oblique top view at the bottom centre: the standing waves of the electrons trapped inside a ring of 48 atoms, drawn as a height field of |psi|^2 (the eigenmodes of a circular box, Bessel functions J0, J1, J2) in hidden-line rows, with the atoms as bright peaks on the ring. */
+(() => {
+  const cv = document.getElementById('corral'), g = cv.getContext('2d');
+  document.getElementById('corral2').remove();
+  const reduce = matchMedia('(prefers-reduced-motion:reduce)').matches;
+  const N = 48, ROWS = 46, PTS = 110, EXT = 1.45, TB = 700;
+  const J = (n, x) => { let s = 0; const M = 40; for (let i = 0; i < M; i++) { const t = (i + .5) * Math.PI / M; s += Math.cos(n * t - x * Math.sin(t)); } return s / M; };
+  const A0 = new Float32Array(TB), A1 = new Float32Array(TB), B1 = new Float32Array(TB), C2 = new Float32Array(TB);
+  for (let i = 0; i < TB; i++) {
+    const u = i / (TB - 1) * EXT, env = u <= .97 ? 1 : Math.exp(-(u - .97) * 9);
+    A0[i] = J(0, 2.4048 * u) * env; A1[i] = J(0, 5.5201 * u) * env; B1[i] = J(1, 3.8317 * u) * env; C2[i] = J(2, 5.1356 * u) * env;
+  }
+  const atoms = []; for (let i = 0; i < N; i++) { const a = i / N * Math.PI * 2; atoms.push([Math.cos(a), Math.sin(a)]); }
+  let W = 0, H = 0, dpr = 1, sx = 1, sy = 1, amp = 1;
+  function layout() {
+    const vw = innerWidth, vh = innerHeight;
+    W = Math.round(Math.min(vw * (vw > 760 ? .46 : .98), 780)); H = Math.round(W * .46); dpr = Math.min(devicePixelRatio || 1, 1.5);
+    cv.style.width = W + 'px'; cv.style.height = H + 'px'; cv.width = Math.round(W * dpr); cv.height = Math.round(H * dpr);
+    cv.style.left = Math.round(vw * (vw > 760 ? .6 : .5) - W / 2) + 'px';
+    cv.style.top = Math.round(vh - H * .72) + 'px';   // the lower part sits below the screen edge
+    sx = W / (2 * EXT) * .96; sy = sx * .42; amp = sx * .62;
+  }
+  const hAt = (u, v, t) => {
+    const r = Math.hypot(u, v), i = Math.min(TB - 1, Math.round(r / EXT * (TB - 1))), th = Math.atan2(v, u);
+    const psi = Math.cos(t * .9) * A0[i] + .75 * Math.cos(t * 1.7 + 1) * A1[i] + .55 * B1[i] * Math.cos(th - t * .6) + .4 * C2[i] * Math.cos(2 * th + t * .45);
+    let h = psi * psi * 1.5;
+    return h;
+  };
+  function frame(t) {
+    g.setTransform(dpr, 0, 0, dpr, 0, 0); g.clearRect(0, 0, W, H);
+    const cx = W / 2, cy = H * .5;
+    const col = (h, k) => { const w = Math.min(1, h * 1.1); return 'rgba(' + Math.round(45 + 150 * w) + ',' + Math.round(200 + 50 * w) + ',255,' + (k * (.16 + .5 * w)).toFixed(3) + ')'; };
+    g.globalCompositeOperation = 'lighter';
+    for (let rI = 0; rI < ROWS; rI++) {
+      const v = -EXT + 2 * EXT * rI / (ROWS - 1), vis = 1 - Math.pow(Math.abs(v) / EXT, 4) * .6, X = [], Y = [], Hh = [];
+      for (let k = 0; k <= PTS; k++) {
+        const u = -EXT + 2 * EXT * k / PTS;
+        let h = hAt(u, v, t);
+        // the ring atoms as sharp peaks
+        const r = Math.hypot(u, v);
+        if (r > .8 && r < 1.2) { const an = Math.atan2(v, u), idx = ((an / (Math.PI * 2) * N) % N + N) % N, f = idx - Math.round(idx), arc = Math.abs(f) * (Math.PI * 2 / N) * r, dr = r - 1; h += 1.15 * Math.exp(-(arc * arc + dr * dr) / .0022); }
+        X.push(cx + u * sx); Y.push(cy + v * sy - h * amp * .42); Hh.push(h);
+      }
+      // hide what is behind: fill under the row with the dark page tint
+      g.beginPath(); g.moveTo(X[0], Y[0]); for (let k = 1; k <= PTS; k++) g.lineTo(X[k], Y[k]);
+      for (let k = PTS; k >= 0; k--) g.lineTo(X[k], Y[k] + 26);
+      g.closePath(); g.fillStyle = 'rgba(2,10,24,.16)'; g.fill();   // only a faint tint under each row: the page and the tunnel show through like a hologram
+      for (let k = 0; k < PTS; k++) {
+        g.strokeStyle = col((Hh[k] + Hh[k + 1]) / 2, vis); g.lineWidth = .7 + Math.min(1.2, Hh[k] * .6);
+        g.beginPath(); g.moveTo(X[k], Y[k]); g.lineTo(X[k + 1], Y[k + 1]); g.stroke();
+      }
+    }
+    // the atoms: glowing tips on the ring
+    for (let i = 0; i < N; i++) {
+      const u = atoms[i][0], v = atoms[i][1], x = cx + u * sx, y = cy + v * sy - (1.15 + hAt(u, v, t)) * amp * .42, back = v < 0 ? .55 : 1, p = (.75 + .25 * Math.sin(t * 2 + i * .7)) * back, rr = sx * .03;
+      const gr = g.createRadialGradient(x, y, 0, x, y, rr * 2.4);
+      gr.addColorStop(0, 'rgba(255,255,255,' + (.95 * p) + ')'); gr.addColorStop(.3, 'rgba(120,235,255,' + (.7 * p) + ')'); gr.addColorStop(1, 'rgba(45,226,230,0)');
+      g.fillStyle = gr; g.beginPath(); g.arc(x, y, rr * 2.4, 0, Math.PI * 2); g.fill();
+    }
+    g.globalCompositeOperation = 'source-over';
+  }
+  layout(); addEventListener('resize', layout); setTimeout(layout, 400);
+  if (reduce) frame(1.3); else { const loop = ms => { frame(ms / 1000); requestAnimationFrame(loop); }; requestAnimationFrame(loop); }
 })();
 </script>
 </body>

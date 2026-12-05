@@ -24,7 +24,7 @@
   .veil{position:fixed;inset:0;pointer-events:none;z-index:9;background:radial-gradient(circle at 50% 45%,#fff 0%,#d4f1ff 22%,#6fd6ff 50%,rgba(45,226,230,0) 82%);animation:arrive 1.6s ease-out forwards}
   @keyframes arrive{0%{opacity:1}100%{opacity:0;visibility:hidden}}
 
-  .wrap{position:relative;z-index:2;min-height:100vh;display:flex;align-items:center;justify-content:center;padding:28px 16px}
+  .wrap{position:relative;z-index:2;min-height:100vh;display:flex;flex-direction:column;align-items:center;justify-content:center;padding:28px 16px}
   .panel{position:relative;width:min(34rem,100%);border:1px solid var(--line);border-radius:6px;padding:16px 18px 18px;
     background:radial-gradient(520px 260px at 85% -10%,rgba(16,34,61,.9),transparent 60%),
       linear-gradient(rgba(45,226,230,.045) 1px,transparent 1px) 0 0/auto 36px,linear-gradient(90deg,rgba(45,226,230,.045) 1px,transparent 1px) 0 0/36px auto,rgba(6,10,18,.8);
@@ -38,6 +38,21 @@
   @keyframes pulse{50%{opacity:.35}}
   h1{margin:18px 0 4px;font-weight:300;font-size:clamp(34px,7vw,56px);line-height:1.08;letter-spacing:.03em;white-space:nowrap;
     background:linear-gradient(100deg,var(--bold) 0%,var(--cyan) 60%,var(--violet) 100%);-webkit-background-clip:text;background-clip:text;color:transparent;filter:drop-shadow(0 0 18px rgba(45,226,230,.35))}
+  .intro{width:min(34rem,100%);margin:0 0 18px;text-align:center}.intro h2{margin:0 0 8px;font:600 13px/1.4 var(--mono);letter-spacing:.24em;text-transform:uppercase;color:var(--cyan)}.intro .warn{margin:12px auto 0;max-width:30rem;padding:8px 12px;border:1px solid rgba(240,207,128,.45);border-radius:4px;background:rgba(240,207,128,.07);font-size:12.5px;line-height:1.5;color:var(--gold);opacity:1}.intro .warn b{letter-spacing:.12em;text-transform:uppercase;font:600 11px var(--mono)}.intro p{margin:0;font-size:14px;line-height:1.6;color:var(--text);opacity:.88}
+  /* the bundles as a carousel of panels: swipe, arrows or dots */
+  .car{position:relative;width:min(36rem,100%);min-width:0;flex:none;display:flex;flex-direction:column}.car .nav{order:-1;margin:0 0 6px}
+  .track{position:relative;width:100%}
+  .track .panel{position:absolute;left:0;right:0;top:235px;width:auto;max-width:none;box-sizing:border-box;transform-origin:50% 0;will-change:transform,opacity;cursor:default}
+  .track .panel.back{cursor:pointer}
+  .track canvas#ring{position:absolute;left:-45%;top:-110px;width:190%;height:420px;pointer-events:none;z-index:0}
+  .intro{position:relative;z-index:6}.nav{position:relative;z-index:6;display:flex;align-items:center;justify-content:center;gap:14px;margin-top:4px}
+  .nav button{width:34px;height:34px;border:1px solid var(--edge);border-radius:50%;background:linear-gradient(180deg,#12304a,#0b1d31);color:var(--cyan);font:600 16px/1 var(--mono);cursor:pointer;box-shadow:0 0 10px rgba(45,226,230,.2)}
+  .nav button:hover,.nav button:focus-visible{color:#fff;border-color:var(--cyan);outline:0}
+  .dots{display:flex;gap:8px}.dots i{width:8px;height:8px;border-radius:50%;background:var(--line);cursor:pointer;transition:background .2s,box-shadow .2s}.dots i.on{background:var(--cyan);box-shadow:0 0 8px var(--cyan)}
+  /* back and forth arrows stay at the vertical centre of the screen while the page scrolls */
+  .nav button{position:fixed;top:50%;margin-top:-17px;z-index:20;backdrop-filter:blur(4px)}
+  #prev{left:max(8px,calc(50% - 18rem - 52px))}#next{right:max(8px,calc(50% - 18rem - 52px))}
+  .btn.off{animation:none;opacity:.55;cursor:default;pointer-events:none;color:var(--muted);box-shadow:none}
   .sub{margin:0;font:500 12px/1.5 var(--mono);letter-spacing:.14em;color:var(--baby);text-transform:uppercase}
   .desc{margin:14px 0 0;font-size:14px;line-height:1.6;color:var(--text);opacity:.88}
   .feat{margin:14px 0 0;padding:0;list-style:none}
@@ -69,6 +84,9 @@
 <div class="veil"></div>
 
 <main class="wrap">
+  <header class="intro"><h2>IIT Downloads</h2><p>I built these tools for my own play and found them useful enough to share a selection with the Illyriad community.</p><p class="warn"><b>Disclaimer:</b> these tools assume a solid working knowledge of Illyriad and are built for experienced players. They are not intended for new players, who are better served learning the game first.</p></header>
+  <div class="car" id="car"><div class="track" id="track">
+  <canvas id="ring" aria-hidden="true"></canvas>
   <section class="panel">
     <div class="hd"><span class="dot"></span>Portal Open<span class="r">Access Granted</span></div>
     <h1>IIT Lite</h1>
@@ -97,6 +115,29 @@
     <a class="btn" id="dl" href="https://infinitysp.net/iit/IIT_Lite.user.js">Install IIT Lite</a>
     <a class="btn ghost" id="back" href="index.html">&lsaquo; Back to Portal</a>
   </section>
+  <section class="panel">
+    <div class="hd"><span class="dot"></span>Next Release<span class="r">Coming Soon</span></div>
+    <h1>IIT Stable</h1>
+    <p class="sub">ISP Illy Tools &middot; Desktop Bundle</p>
+    <p class="desc">The public release of the full toolkit for Illyriad on your computer, with the same dark theme and every tool of IIT Lite.</p>
+    <ul class="feat">
+      <li><b>Dark-Themed UI</b> Eight themes, with the Settings page resizable by its edges.</li>
+      <li><b>Trade Send, Hub Send and Prestige Send</b> Send saved trades from a city or the hubs, and split resources by percentage.</li>
+      <li><b>Pop Requirements</b> The population each city needs, with a copy button for Excel.</li>
+      <li><b>Mail Search, City Grid and Map Tools</b> Search your mail, theme-centered City Grid and radius boundaries on the map.</li>
+      <li><b>Pin Spells and Marauder Calculator</b> Pin spells on the Cast Spell page and calculate marauder defence.</li>
+    </ul>
+    <div class="stats">
+      <span>Version</span><b>1.0.0</b>
+      <span>Works On</span><b>elgea.illyriad.co.uk</b>
+      <span>Needs</span><b>Tampermonkey</b>
+      <span>Status</span><b class="go">Coming Soon</b>
+    </div>
+    <span class="btn off">Install IIT Stable</span>
+  </section>
+  </div>
+  <div class="nav"><button type="button" id="prev" aria-label="Previous">&lsaquo;</button><div class="dots" id="dots"><i class="on"></i><i></i></div><button type="button" id="next" aria-label="Next">&rsaquo;</button></div>
+  </div>
 </main>
 
 <script>
@@ -151,6 +192,78 @@
 
   // the version shown is the one the script file itself reports
   fetch('https://infinitysp.net/iit/IIT_Lite.user.js', { cache: 'no-store' }).then(r => r.text()).then(x => { const m = /@version\s+(\S+)/.exec(x); if (m) document.getElementById('ver').textContent = m[1]; }).catch(() => {});
+  // carousel as a quantum corral: the bundle panels stand on a ring of atoms seen from above; the arrows turn the ring
+  (() => {
+    const car = document.getElementById('car'), tr = document.getElementById('track'), cv = document.getElementById('ring'), g = cv.getContext('2d');
+    const panels = [...tr.querySelectorAll('.panel')], dots = [...document.querySelectorAll('#dots i')], n = panels.length, TOP = 235, BACK = 86, NA = 30;
+    let target = 0, ang = 0, W = 0, CW = 0, dpr = 1;
+    const wrap = d => { d = ((d % n) + n) % n; return d > n / 2 ? d - n : d; };
+    const go = i => { target = Math.round(target) + wrap(i - Math.round(target)); };
+    const step = k => { target = Math.round(target) + k; };
+    const front = () => ((Math.round(target) % n) + n) % n;
+    document.getElementById('prev').onclick = () => step(-1); document.getElementById('next').onclick = () => step(1);
+    dots.forEach((d, i) => d.onclick = () => go(i));
+    panels.forEach((p, i) => p.addEventListener('click', e => { if (i !== front()) { e.preventDefault(); go(i); } }, true));
+    addEventListener('keydown', e => { if (e.key === 'ArrowLeft') step(-1); if (e.key === 'ArrowRight') step(1); });
+    let x0 = null; tr.addEventListener('pointerdown', e => { x0 = e.clientX; }); addEventListener('pointerup', e => { if (x0 !== null && Math.abs(e.clientX - x0) > 50) step(e.clientX < x0 ? 1 : -1); x0 = null; });
+    function size() {
+      CW = car.clientWidth; W = Math.round(CW * 1.9); dpr = Math.min(devicePixelRatio || 1, 2); cv.width = Math.round(W * dpr); cv.height = Math.round(420 * dpr);
+      tr.style.height = (Math.max(...panels.map(p => p.offsetHeight)) + TOP + 6) + 'px';
+    }
+    // the 3D corral: a height field of the trapped electrons' standing waves inside a ring of 48 atoms (as on the home page), turned with the carousel
+    const N = 48, ROWS = 40, PTS = 96, EXT = 1.12, TB = 600, CH = 420;
+    const J = (m, x) => { let a = 0; const M = 36; for (let i = 0; i < M; i++) { const q = (i + .5) * Math.PI / M; a += Math.cos(m * q - x * Math.sin(q)); } return a / M; };
+    const A0 = new Float32Array(TB), A1 = new Float32Array(TB), B1 = new Float32Array(TB), C2 = new Float32Array(TB);
+    for (let i = 0; i < TB; i++) { const u = i / (TB - 1) * EXT, env = u <= .97 ? 1 : Math.exp(-(u - .97) * 9); A0[i] = J(0, 2.4048 * u) * env; A1[i] = J(0, 5.5201 * u) * env; B1[i] = J(1, 3.8317 * u) * env; C2[i] = J(2, 5.1356 * u) * env; }
+    const hAt = (u, v, t, rot) => {
+      const c = Math.cos(rot), sn = Math.sin(rot), uu = u * c + v * sn, vv = -u * sn + v * c;
+      const r = Math.hypot(uu, vv), i = Math.min(TB - 1, Math.round(r / EXT * (TB - 1))), th = Math.atan2(vv, uu);
+      const psi = Math.cos(t * .9) * A0[i] + .75 * Math.cos(t * 1.7 + 1) * A1[i] + .55 * B1[i] * Math.cos(th - t * .6) + .4 * C2[i] * Math.cos(2 * th + t * .45);
+      let h = psi * psi * 1.5;
+      if (r > .8 && r < 1.2) { const idx = ((th / (Math.PI * 2) * N) % N + N) % N, f = idx - Math.round(idx), arc = Math.abs(f) * (Math.PI * 2 / N) * r, dr = r - 1; h += 1.15 * Math.exp(-(arc * arc + dr * dr) / .0022); }
+      return h;
+    };
+    function draw(t) {
+      const sx = Math.min(CW * .86, innerWidth / 2 - 14) / 1, sy = sx * .2, hs = sx * .13, cx = W / 2, cy = 225, rot = ang * Math.PI * 2 / n;
+      g.setTransform(dpr, 0, 0, dpr, 0, 0); g.clearRect(0, 0, W, CH);
+      g.globalCompositeOperation = 'lighter';
+      const col = (h, k) => { const w = Math.min(1, h * 1.1); return 'rgba(' + Math.round(45 + 150 * w) + ',' + Math.round(200 + 50 * w) + ',255,' + (k * (.16 + .5 * w)).toFixed(3) + ')'; };
+      for (let rI = 0; rI < ROWS; rI++) {
+        const v = -EXT + 2 * EXT * rI / (ROWS - 1), vis = 1 - Math.pow(Math.abs(v) / EXT, 4) * .6, X = [], Y = [], Hh = [];
+        for (let k = 0; k <= PTS; k++) { const u = -EXT + 2 * EXT * k / PTS, h = hAt(u, v, t, rot); X.push(cx + u * sx); Y.push(cy + v * sy - h * hs); Hh.push(h); }
+        for (let k = 0; k < PTS; k++) {
+          g.strokeStyle = col((Hh[k] + Hh[k + 1]) / 2, vis); g.lineWidth = .7 + Math.min(1.2, Hh[k] * .6);
+          g.beginPath(); g.moveTo(X[k], Y[k]); g.lineTo(X[k + 1], Y[k + 1]); g.stroke();
+        }
+      }
+      for (let i = 0; i < N; i++) {      // glowing atom tips
+        const a = i / N * Math.PI * 2 + rot, u = Math.cos(a), v = Math.sin(a), x = cx + u * sx, y = cy + v * sy - (1.15 + hAt(u, v, t, rot)) * hs;
+        const back = v < 0 ? .55 : 1, p = (.75 + .25 * Math.sin(t * 2 + i * .7)) * back, rr = Math.max(4, sx * .02);
+        const gr = g.createRadialGradient(x, y, 0, x, y, rr * 2.4);
+        gr.addColorStop(0, 'rgba(255,255,255,' + (.95 * p) + ')'); gr.addColorStop(.3, 'rgba(120,235,255,' + (.7 * p) + ')'); gr.addColorStop(1, 'rgba(45,226,230,0)');
+        g.fillStyle = gr; g.beginPath(); g.arc(x, y, rr * 2.4, 0, Math.PI * 2); g.fill();
+      }
+      g.globalCompositeOperation = 'source-over';
+    }
+    function place() {
+      const RX = CW * .6;
+      panels.forEach((p, i) => {
+        const d = wrap(i - ang), th = d * Math.PI * 2 / n, dep = (Math.cos(th) + 1) / 2, x = Math.sin(th) * RX * .55, y = -(1 - dep) * BACK, sc = .74 + .26 * dep;
+        p.style.transform = 'translate(' + x.toFixed(1) + 'px,' + y.toFixed(1) + 'px) scale(' + sc.toFixed(3) + ')';
+        p.style.opacity = (.32 + .68 * dep).toFixed(3); p.style.zIndex = String(1 + Math.round(dep * 10));
+        const isFront = i === front(); p.classList.toggle('back', !isFront); p.style.pointerEvents = dep > .35 ? 'auto' : 'none';
+      });
+      dots.forEach((d, i) => d.classList.toggle('on', i === front()));
+    }
+    let last = 0;
+    function loop(ms) {
+      const t = ms / 1000, dt = Math.min(.05, t - last); last = t;
+      ang += (target - ang) * (reduce ? 1 : 1 - Math.pow(.0009, dt));
+      if (Math.abs(target - ang) < .0005) ang = target;
+      place(); draw(t); requestAnimationFrame(loop);
+    }
+    size(); addEventListener('resize', size); setTimeout(size, 300); requestAnimationFrame(loop);
+  })();
 })();
 </script>
 </body>
