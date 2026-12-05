@@ -1,8 +1,8 @@
 // ==UserScript==
 // @name         IIT Stable
 // @namespace    illy-stable
-// @version      1.0.1
-// @description  IIT (ISP Illy Tools) Stable Bundle for Illyriad: Illy menu, CitySend (save and send city trades), HubSend (Trade Hub trades), PrestigeSend (send resources in a chosen split), CityGrid, MapNotes (World Map circles and notes), CheckDistance, Settings (themes and Trade options) and UI (black and gold page theme). No city lists or account names are included: the scripts read the cities of whichever account is logged in. Install only this one.
+// @version      1.0.2
+// @description  IIT (ISP Illy Tools) Stable Bundle for Illyriad: Illy menu, CitySend (save and send city trades), HubSend (Trade Hub trades), PrestigeSend (send resources in a chosen split), CityGrid, MapNotes (World Map circles and notes), CheckDistance, Dashboard (the floating City Dashboard) and UI (black and gold page theme). No city lists or account names are included: the scripts read the cities of whichever account is logged in. Install only this one.
 // @match        https://elgea.illyriad.co.uk/*
 // @exclude      https://elgea.illyriad.co.uk/Account/*
 // @grant        none
