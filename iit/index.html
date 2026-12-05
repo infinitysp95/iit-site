@@ -40,6 +40,11 @@
     background:linear-gradient(100deg,var(--bold) 0%,var(--cyan) 60%,var(--violet) 100%);-webkit-background-clip:text;background-clip:text;color:transparent;filter:drop-shadow(0 0 18px rgba(45,226,230,.35))}
   .sub{margin:0;font:500 12px/1.5 var(--mono);letter-spacing:.14em;color:var(--baby);text-transform:uppercase}
   .desc{margin:14px 0 0;font-size:14px;line-height:1.6;color:var(--text);opacity:.88}
+  .feat{margin:14px 0 0;padding:0;list-style:none}
+  .feat li{position:relative;padding:5px 0 5px 18px;font-size:13px;line-height:1.5;color:var(--text);opacity:.92}
+  .feat li::before{content:"";position:absolute;left:2px;top:12px;width:7px;height:7px;border-radius:50%;background:var(--cyan);box-shadow:0 0 8px var(--cyan)}
+  .feat a{color:var(--baby)}
+  .feat b{display:block;font:600 11px/1.4 var(--mono);letter-spacing:.14em;text-transform:uppercase;color:var(--baby)}
   .stats{display:grid;grid-template-columns:auto 1fr;gap:4px 14px;margin:16px 0 0;padding-top:12px;border-top:1px solid var(--line);font:500 11px/1.5 var(--mono);letter-spacing:.14em;text-transform:uppercase;color:var(--muted)}
   .stats b{font-weight:600;letter-spacing:.06em;color:var(--bold)}
   .go{color:var(--gold)!important;text-shadow:0 0 8px rgba(240,207,128,.5)}
@@ -68,7 +73,16 @@
     <div class="hd"><span class="dot"></span>Portal Open<span class="r">Access Granted</span></div>
     <h1>IIT Lite</h1>
     <p class="sub">ISP Illy Tools &middot; Phone Bundle</p>
-    <p class="desc">The Illy tools for the phone: the Illy menu at the lower left, a floating chat, CitySend, HubSend, PrestigeSend, CityGrid and MapNotes for Illyriad.</p>
+    <p class="desc">The fast, lightweight toolkit for Illyriad on your phone: everything you need to trade, plan and build your cities behind one clean menu.</p>
+    <ul class="feat">
+      <li><b>Dark-Themed UI</b> Sleek theme, further customizable in Settings.</li>
+      <li><b>Trade Send</b> Send saved trades from city or hubs.</li>
+      <li><b>Prestige Send</b> Split Wood, Clay, Iron and Stone by percentage and load the order in seconds.</li>
+      <li><b>City Grid</b> Theme-centered City Grid. Credit to <a href="https://bazoon.town/r/userscripts/" target="_blank" rel="noopener">Bazoon</a>, whose Town Dropdown Rework started the idea; his standalone version is on his page.</li>
+      <li><b>Map Tools</b> Show 5-square and 10-square radius boundaries on the map, keep notes on every square, and check the distance from any square to all your cities.</li>
+      <li><b>Pin Spells</b> Pin your favourite spells to the top of the Cast Spell page. Credit to <a href="https://bazoon.town/r/userscripts/" target="_blank" rel="noopener">Bazoon</a> for the original Magic Pinning; his standalone version is on his page.</li>
+      <li><b>Marauder Calculator</b> v3 of Marauder Calculator from shorty, ahem, I mean Bolism, directly integrated into the game.</li>
+    </ul>
     <div class="stats">
       <span>Version</span><b id="ver">1.0.18</b>
       <span>Works On</span><b>elgea.illyriad.co.uk</b>
