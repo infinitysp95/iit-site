@@ -1,0 +1,133 @@
+<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Trade Send: City or Hub</title><style>:root{--page:#060a12;--line:#1c3350;--edge:#1f4a6e;--text:#d6e6f7;--bold:#eaf3ff;--muted:#7f95ad;--cyan:#2de2e6;--baby:#b8e3fb;--gold:#f0cf80;--font:'Segoe UI',Arial,sans-serif;--mono:"Cascadia Mono",Consolas,monospace}
+*{box-sizing:border-box}html,body{margin:0;background:var(--page);color:var(--text);font:15px/1.6 var(--font)}
+body{background:radial-gradient(900px 520px at 78% -8%,#10223d,transparent 62%),linear-gradient(rgba(45,226,230,.03) 1px,transparent 1px) 0 0/auto 36px,linear-gradient(90deg,rgba(45,226,230,.03) 1px,transparent 1px) 0 0/36px auto,var(--page);background-attachment:fixed;overflow-x:hidden}
+.rain{position:fixed;inset:0;pointer-events:none;opacity:.5;-webkit-mask-image:radial-gradient(ellipse at 50% 45%,rgba(0,0,0,.18) 0%,#000 62%);mask-image:radial-gradient(ellipse at 50% 45%,rgba(0,0,0,.18) 0%,#000 62%);animation:rain 12s linear infinite}@keyframes rain{to{background-position:0 380px,0 520px}}
+canvas#q{position:fixed;inset:0;width:100%;height:100%;display:block;pointer-events:none}
+.vignette{position:fixed;inset:0;pointer-events:none;background:radial-gradient(ellipse at 50% 45%,transparent 50%,rgba(6,10,18,.62) 100%)}
+main{position:relative;z-index:2;max-width:880px;margin:0 auto;padding:36px 16px 70px}
+.hd{font:600 11px/1 var(--mono);letter-spacing:.2em;color:var(--cyan);text-transform:uppercase}
+h1{margin:14px 0 6px;font-family:var(--mono);font-weight:600;font-size:clamp(22px,4.6vw,40px);letter-spacing:.06em;color:#d6efff;text-shadow:0 0 8px rgba(184,227,251,.85),0 0 22px rgba(184,227,251,.45),0 2px 4px #000}
+
+.lead{color:var(--text);margin:0 0 18px}
+nav{display:flex;gap:10px;flex-wrap:wrap;margin:0 0 6px}nav a{font:600 12px/1 var(--mono);letter-spacing:.18em;text-transform:uppercase;color:var(--cyan);text-decoration:none;border:1px solid var(--edge);border-radius:6px;padding:10px 14px;background:linear-gradient(180deg,#12304a,#0b1d31)}
+h2{margin:50px 0 6px;font:600 14px/1.4 var(--mono);letter-spacing:.24em;text-transform:uppercase;color:var(--cyan);border-bottom:1px solid var(--line);padding-bottom:8px}
+.what{color:var(--text);opacity:.9;margin:10px 0 0}
+.step{position:relative;border:1px solid var(--line);border-radius:6px;padding:16px 18px 18px;margin:22px 0;background:radial-gradient(520px 260px at 85% -10%,rgba(16,34,61,.9),transparent 60%),linear-gradient(rgba(45,226,230,.045) 1px,transparent 1px) 0 0/auto 36px,linear-gradient(90deg,rgba(45,226,230,.045) 1px,transparent 1px) 0 0/36px auto,rgba(6,10,18,.82);box-shadow:0 0 18px rgba(45,226,230,.18),0 4px 14px rgba(0,0,0,.6);-webkit-backdrop-filter:blur(5px);backdrop-filter:blur(5px)}
+.step::before,.step::after{content:"";position:absolute;width:14px;height:14px;border:2px solid var(--cyan);opacity:.85;pointer-events:none}.step::before{left:-1px;top:-1px;border-right:0;border-bottom:0;border-top-left-radius:6px}.step::after{right:-1px;bottom:-1px;border-left:0;border-top:0;border-bottom-right-radius:6px}
+.step h3{margin:0 0 8px;font:600 13px/1.4 var(--mono);letter-spacing:.12em;text-transform:uppercase;color:var(--baby);display:flex;align-items:center;gap:10px}
+.step h3 i{flex:none;width:24px;height:24px;border:1px solid var(--edge);border-radius:50%;font:600 12px/22px var(--mono);text-align:center;color:var(--cyan);font-style:normal;letter-spacing:0}
+.step p{margin:0 0 12px}b{color:var(--bold)}
+img{display:block;max-width:100%;height:auto;border:1px solid var(--edge);border-radius:6px}
+h3.more{margin:28px 0 6px;font:600 12px/1.4 var(--mono);letter-spacing:.18em;text-transform:uppercase;color:var(--baby)}
+ul{padding-left:20px;margin:0;background:rgba(6,10,18,.7);border:1px solid var(--line);border-radius:6px;padding:12px 18px 12px 34px}li{margin:7px 0}
+.note{margin-top:44px;padding-top:14px;border-top:1px solid var(--line);color:var(--muted);font-size:12.5px}
+.jac{position:fixed;top:16px;right:16px;width:230px;z-index:3;border:1px solid var(--line);border-radius:6px;padding:12px 14px 12px;background:radial-gradient(520px 260px at 85% -10%,rgba(16,34,61,.9),transparent 60%),linear-gradient(rgba(45,226,230,.045) 1px,transparent 1px) 0 0/auto 36px,linear-gradient(90deg,rgba(45,226,230,.045) 1px,transparent 1px) 0 0/36px auto,rgba(6,10,18,.8);box-shadow:0 0 18px rgba(45,226,230,.18),0 4px 14px rgba(0,0,0,.6);-webkit-backdrop-filter:blur(5px);backdrop-filter:blur(5px)}
+.jac::before,.jac::after{content:"";position:absolute;width:14px;height:14px;border:2px solid var(--cyan);opacity:.85;pointer-events:none}.jac::before{left:-1px;top:-1px;border-right:0;border-bottom:0;border-top-left-radius:6px}.jac::after{right:-1px;bottom:-1px;border-left:0;border-top:0;border-bottom-right-radius:6px}
+.jac canvas{display:block;width:100%}.jac #jsph{height:150px;margin-top:8px}.jac #jwav{height:56px;margin-top:4px}
+.jr{display:grid;grid-template-columns:auto 1fr auto 1fr;gap:3px 10px;margin-top:8px;font:500 10px/1.4 var(--mono);letter-spacing:.14em;text-transform:uppercase;color:var(--muted)}.jr b{font-weight:600;letter-spacing:.06em}.jr .ce{color:#bfe0ff}.jr .cn{color:#d6dbe6}
+@media(max-width:1340px){.jac{width:190px;top:12px;right:12px}.jac #jsph{height:120px}.jac #jwav{display:none}.jr{grid-template-columns:auto 1fr;font-size:9.5px}main{margin:0 220px 0 auto}}
+@media(max-width:900px){.jac{display:none}main{margin:0 auto}}
+
+.jac{left:auto;top:185px;right:max(16px,calc(50vw - 424px));width:320px;transform:translateY(-50%);z-index:1;border:0;border-radius:0;padding:0;background:none;box-shadow:none;-webkit-backdrop-filter:none;backdrop-filter:none;pointer-events:none}
+.jac::before,.jac::after,.jac .hd,.jac #jwav,.jac .jr{display:none !important}.jac #jsph{height:320px !important;margin:0}
+@media(max-width:1340px){.jac{width:300px}.jac #jsph{height:300px !important}main{margin:0 auto}}
+@media(max-width:900px){.jac{display:block !important;width:200px}.jac #jsph{height:200px !important}}
+</style></head><body><div class="rain" id="rain"></div><canvas id="q"></canvas><div class="vignette"></div><aside class="jac" id="jac"><div class="hd" style="letter-spacing:.12em">Probability</div><canvas id="jsph"></canvas><canvas id="jwav"></canvas><div class="jr"><span>Eigen</span><b class="ce">95.0%</b><span>Normal</span><b class="cn">5.0%</b><span>Coherence</span><b id="jco">0.970</b><span>Status</span><b id="jst">Locked</b></div></aside><main><div class="hero"><div class="hd">ISP Illy Tools</div><h1>Trade Send: City or Hub</h1><p class="lead">Save a trade once, then send it again in one click.</p><nav><a href="#city">City Send</a><a href="#hub">Hub Send</a></nav></div><h2 id="city">City Send</h2><p class="what">Use City Send to send goods from your cities to another city.</p><section class="step"><h3><i>1</i>Fill in the trade page</h3><p>Open the trade page of your city (Trade, then Orders). Choose where the goods go and add the goods. In this example we send <b>50,000 each of Wood, Clay, Iron and Stone</b>. Do <b>not</b> press the game's Send Trade Mission button.</p><img src="img/city1_order.png" alt="City Send, step 1: Fill in the trade page" loading="lazy"></section><section class="step"><h3><i>2</i>Open City Send</h3><p>In the Illy menu, click <b>Send City Trades</b>. The City Send panel opens on the right. You can drag any edge or corner of the panel to make it bigger or smaller. It remembers the size.</p><img src="img/city2_panel.png" alt="City Send, step 2: Open City Send" loading="lazy"></section><section class="step"><h3><i>3</i>Click Save Trade</h3><p>Click <b>Save Trade</b>. Your order is now in the list with its destination and goods. <b>Nothing is sent yet.</b> The trade is saved under the city you are in.</p><img src="img/city3_saved.png" alt="City Send, step 3: Click Save Trade" loading="lazy"></section><section class="step"><h3><i>4</i>Click Clear Order to start over</h3><p><b>Clear Order</b> empties the trade page in one click. Use it when you loaded the wrong trade and do not want to remove each line by hand.</p><img src="img/city4_cleared.png" alt="City Send, step 4: Click Clear Order to start over" loading="lazy"></section><section class="step"><h3><i>5</i>Load a saved trade</h3><p>Click <b>Load Trade</b> beside a saved trade. Its goods appear on the trade page. Check the numbers, then press the game's own Send Trade Mission.</p><img src="img/city5_loaded.png" alt="City Send, step 5: Load a saved trade" loading="lazy"></section><section class="step"><h3><i>6</i>Load and send in one click</h3><p><b>Load and Send</b> is the glowing button. It loads the trade and sends it at once, with no pop-up. If something is missing (not enough of a good, or the good is not in this city), it shows a message and sends nothing.</p><img src="img/city8_loadsend.png" alt="City Send, step 6: Load and send in one click" loading="lazy"></section><section class="step"><h3><i>7</i>Save a preset</h3><p>A preset is one order you want to use again. Fill in the trade page, click <b>Save Preset</b> and type a name. <b>You can name it anything you like.</b> Here we call it <b>50K Basics</b>.</p><img src="img/city6_preset_saved.png" alt="City Send, step 7: Save a preset" loading="lazy"></section><section class="step"><h3><i>8</i>Load a preset</h3><p>Choose your preset in the <b>Preset</b> list and click <b>Load Preset</b>. The goods go onto the trade page. Then press Save Trade, or send it. <b>Delete Preset</b> removes the preset you have chosen.</p><img src="img/city7_preset_loaded.png" alt="City Send, step 8: Load a preset" loading="lazy"></section><h3 class="more">Other buttons</h3><ul><li><b>Next City</b> jumps to the next city in your list.</li><li><b>Show trades from all cities</b> (on by default) lists the trades you saved in other cities too, marked "saved at". A trade always leaves from the city you are in, so switch to the right city before you send.</li><li><b>Load to Other Destination</b> loads the goods but keeps the destination you typed on the trade page.</li><li><b>Send Trade</b> sends every trade with a tick, after one question. <b>Tick All</b> and <b>Deselect All</b> change the ticks. <b>Delete Ticked</b> removes the ticked trades.</li></ul><h2 id="hub">Hub Send</h2><p class="what">Use Hub Send to send goods from a Trade Hub to a city.</p><section class="step"><h3><i>1</i>Fill in the Hub Orders page</h3><p>Open the Hub Orders page of your Trade Hub. Choose the destination, the caravan set and the goods. In this example we send <b>50,000 each of Wood, Clay, Iron and Stone</b>. Do <b>not</b> press the game's Send Trade Mission button.</p><img src="img/hub1_order.png" alt="Hub Send, step 1: Fill in the Hub Orders page" loading="lazy"></section><section class="step"><h3><i>2</i>Open Hub Send and pick your hub</h3><p>In the Illy menu, click <b>Send Hub Trades</b>. Choose your hub in <b>Select Trade Hub</b>. The game moves to a city that has a trader at that hub, and the list shows the trades saved for it. If the hub information looks old, click <b>Update Trade Hubs</b>.</p><img src="img/hub2_panel.png" alt="Hub Send, step 2: Open Hub Send and pick your hub" loading="lazy"></section><section class="step"><h3><i>3</i>Click Save Trade</h3><p>Click <b>Save Trade</b>. Your order is now saved for this hub. <b>Nothing is sent yet.</b> Make sure the caravan set is still at the hub when you send.</p><img src="img/hub3_saved.png" alt="Hub Send, step 3: Click Save Trade" loading="lazy"></section><section class="step"><h3><i>4</i>Click Clear Order to start over</h3><p><b>Clear Order</b> empties the Hub Orders page in one click.</p><img src="img/hub4_cleared.png" alt="Hub Send, step 4: Click Clear Order to start over" loading="lazy"></section><section class="step"><h3><i>5</i>Load a saved trade</h3><p>Click <b>Load Trade</b> beside a saved trade. Its goods appear on the page. Check the numbers, then press the game's own Send Trade Mission.</p><img src="img/hub5_loaded.png" alt="Hub Send, step 5: Load a saved trade" loading="lazy"></section><section class="step"><h3><i>6</i>Load and send in one click</h3><p><b>Load and Send</b> is the glowing button. It loads the trade and sends it at once, with no pop-up. If something is missing, it shows a message and sends nothing.</p><img src="img/hub8_loadsend.png" alt="Hub Send, step 6: Load and send in one click" loading="lazy"></section><section class="step"><h3><i>7</i>Save a preset</h3><p>Fill in the Hub Orders page, click <b>Save Preset</b> and type a name. <b>You can name it anything you like.</b> Here we call it <b>50K Basics</b>.</p><img src="img/hub6_preset_saved.png" alt="Hub Send, step 7: Save a preset" loading="lazy"></section><section class="step"><h3><i>8</i>Load a preset</h3><p>Choose your preset in the <b>Preset</b> list and click <b>Load Preset</b>. The goods go onto the page. <b>Delete Preset</b> removes the preset you have chosen.</p><img src="img/hub7_preset_loaded.png" alt="Hub Send, step 8: Load a preset" loading="lazy"></section><h3 class="more">Other buttons</h3><ul><li><b>Change Destination</b> keeps the goods of a saved trade and lets you choose another destination city.</li><li><b>Send Trade</b> sends every trade with a tick, after one question. <b>Delete Ticked</b> removes the ticked trades.</li><li>If no trader city is recorded for the hub, a <b>Trade City</b> list appears. Choose the city that has a trader there.</li></ul><p class="note">The pictures use a stand-in trade page in the Fade to Black theme, so your own page and city names will look different. The City Send and Hub Send panels are the real ones.</p></main><script>
+const TAU=Math.PI*2,reduce=matchMedia('(prefers-reduced-motion: reduce)').matches;const clamp=(v,a,b)=>Math.max(a,Math.min(b,v)),frac=x=>x-Math.floor(x),mix=(a,b,t)=>a+(b-a)*t;const smooth=(a,b,x)=>{const t=clamp((x-a)/(b-a),0,1);return t*t*(3-2*t)};
+const GLYPHS='ｱｲｳｴｵｶｷｸｹｺｻｼｽｾｿﾀﾁﾂﾃﾄﾅﾆﾇﾈﾉﾊﾋﾌﾍﾎ0123456789αβγδεζηθικλμνξπρστφχψωΓΔΘΛΞΠΣΦΨΩ';
+function rainTile(w,h,cols,rows,seed,fill,kk){let n=seed;const r=()=>(n=(n*9301+49297)%233280)/233280;let out='';for(let col=0;col<cols;col++){const x=Math.round((col+.5)*w/cols),start=Math.floor(r()*rows*.4),len=4+Math.floor(r()*(rows-4-start));for(let k=0;k<len;k++){const y=Math.round((start+k+1)*h/(rows+1)),op=((.12+.88*(k+1)/len)*kk).toFixed(2);out+='<text x="'+x+'" y="'+y+'" fill="'+fill+'" fill-opacity="'+op+'">'+GLYPHS[Math.floor(r()*GLYPHS.length)]+'</text>'}}return 'url("data:image/svg+xml,'+encodeURIComponent('<svg xmlns="http://www.w3.org/2000/svg" width="'+w+'" height="'+h+'" font-family="monospace" font-size="11" text-anchor="middle">'+out+'</svg>')+'")'}
+const rain=document.getElementById('rain');rain.style.backgroundImage=rainTile(192,380,6,28,7,'#f0cf80',.85)+','+rainTile(264,520,8,38,23,'#f0cf80',.85);rain.style.backgroundSize='192px 380px,264px 520px';
+const c=document.getElementById('q'),g=c.getContext('2d');let W,H,dpr,Rmax;function resize(){dpr=Math.min(devicePixelRatio||1,2);W=innerWidth;H=innerHeight;c.width=Math.round(W*dpr);c.height=Math.round(H*dpr);g.setTransform(dpr,0,0,dpr,0,0);Rmax=Math.hypot(W,H)*.72}addEventListener('resize',resize);resize();
+const FAR=[165,200,255],NEAR=[186,225,255],t0=performance.now();const rad=u=>6+(Rmax-6)*Math.pow(u,2.6),vis=u=>smooth(0,.07,u)*(1-smooth(.86,1,u));
+function draw(){const t=reduce?4:(performance.now()-t0)/1000;g.clearRect(0,0,W,H);g.globalCompositeOperation='lighter';const cx=W/2,cy=H*.45,N=60,flow=t*.03;for(let i=0;i<N;i++){const u=frac(i/N+flow),r=rad(u),v=vis(u);if(v<.01)continue;const tw=u*5.2+t*.2,a3=.06+.02*Math.sin(t*.35+i*.1),segs=Math.round(clamp(r*.9,56,240));const col=[mix(FAR[0],NEAR[0],u),mix(FAR[1],NEAR[1],u),mix(FAR[2],NEAR[2],u)],al=.5*v*(.18+.62*Math.pow(u,.6));g.beginPath();for(let k=0;k<=segs;k++){const ph=k/segs*TAU,rr=r*(1+a3*Math.cos(3*(ph-tw)));const x=cx+rr*Math.cos(ph),y=cy+rr*Math.sin(ph);k?g.lineTo(x,y):g.moveTo(x,y)}g.closePath();g.lineWidth=.6+2.2*u;g.strokeStyle='rgba('+col.map(Math.round).join(',')+','+(al*.85).toFixed(3)+')';g.stroke()}const cr=Math.min(W,H)*.2,gr=g.createRadialGradient(cx,cy,0,cx,cy,cr);gr.addColorStop(0,'rgba(255,255,255,.9)');gr.addColorStop(.1,'rgba(235,248,255,.6)');gr.addColorStop(.35,'rgba(235,248,255,.16)');gr.addColorStop(1,'rgba(235,248,255,0)');g.fillStyle=gr;g.fillRect(cx-cr,cy-cr,cr*2,cr*2);requestAnimationFrame(draw)}requestAnimationFrame(draw);
+const rgba=(col,a)=>'rgba('+(col[0]|0)+','+(col[1]|0)+','+(col[2]|0)+','+clamp(a,0,1).toFixed(3)+')';
+  const RM = 5, KW = 2.6;
+  const psiE = r => Math.sin(KW * r) / (KW * r + 1e-9) * Math.exp(-r / 12);      // made-up eigenstate: shells that decay outward
+  const psiN = r => r * Math.exp(-r * r / 2);                                   // made-up normal state: one compact shell
+  const angE = th => .6 + .4 * Math.cos(th) * Math.cos(th);                    // a slight polar bulge on the eigenstate
+  const pE = r => Math.pow(psiE(r), 2) * r * r, pN = r => Math.pow(psiN(r), 2) * r * r;   // radial density with the Jacobian r^2
+  let mE = 0, mN = 0; for (let r = .01; r < RM; r += .01) { mE = Math.max(mE, pE(r)); mN = Math.max(mN, pN(r)); }
+  const jp = [];
+  (function () {
+    const rnd = Math.random;
+    while (jp.length < 2600) {
+      const eig = rnd() < .95, P = eig ? pE : pN, M = eig ? mE : mN;
+      let r; do { r = rnd() * RM; } while (rnd() * M > P(r));
+      let ct; do { ct = rnd() * 2 - 1; } while (eig && rnd() > angE(Math.acos(ct)));   // uniform in cos(theta) is the sin(theta) of the Jacobian
+      const st = Math.sqrt(1 - ct * ct), ph = rnd() * TAU;
+      jp.push({ x: r * st * Math.cos(ph), y: r * ct, z: r * st * Math.sin(ph), r, eig });
+    }
+  })();
+  const jS = document.getElementById('jsph'), jW = document.getElementById('jwav'), jg = jS.getContext('2d'), wg = jW.getContext('2d');
+  const jsize = () => { for (const c of [jS, jW]) { const b = c.getBoundingClientRect(); c.width = Math.max(1, Math.round(b.width * dpr)); c.height = Math.max(1, Math.round(b.height * dpr)); } };
+  addEventListener('resize', jsize); jsize();
+  function drawJac(t) {
+    if (!jS.offsetParent) return;
+    let w = jS.width / dpr, h = jS.height / dpr;
+    jg.setTransform(dpr, 0, 0, dpr, 0, 0); jg.clearRect(0, 0, w, h);
+    const S = Math.min(w, h) / 2 * .8, ox = w / 2, oy = h / 2, a = t * .3, tl = .45, ca = Math.cos(a), sa = Math.sin(a), ct = Math.cos(tl), st = Math.sin(tl);
+    const proj = (x, y, z) => { const x1 = x * ca + z * sa, z1 = -x * sa + z * ca, y2 = y * ct - z1 * st, z2 = y * st + z1 * ct; return [ox + x1 / RM * S, oy - y2 / RM * S, z2 / RM]; };
+    // Hyper Eigenstate: every 12 s the cloud locks into the eigenstate for about 4 s and the whole sphere turns light gold
+    const tc = t % 12, hy = smooth(7, 8, tc) * (1 - smooth(10.5, 11.5, tc));
+    const GOLD = [240, 207, 128], mixc = (a, b) => [mix(a[0], b[0], hy) | 0, mix(a[1], b[1], hy) | 0, mix(a[2], b[2], hy) | 0], TICK = mixc([45, 226, 230], GOLD), SOFT = mixc([150, 205, 255], GOLD);
+    const stEl = document.getElementById('jst'), want = hy > .5 ? 'InfinitySP' : 'Locked';
+    if (stEl && stEl.textContent !== want) { stEl.textContent = want; stEl.style.color = hy > .5 ? '#f0cf80' : ''; stEl.style.textShadow = hy > .5 ? '0 0 8px #f0cf80' : ''; }
+    jg.globalCompositeOperation = 'lighter';
+    const gl = jg.createRadialGradient(ox, oy, 0, ox, oy, S);
+    gl.addColorStop(0, 'rgba(184,227,251,0)'); gl.addColorStop(.7, rgba(SOFT, .05 + .05 * hy)); gl.addColorStop(1, rgba(SOFT, .12 + .1 * hy));
+    jg.fillStyle = gl; jg.beginPath(); jg.arc(ox, oy, S, 0, TAU); jg.fill();
+    jg.strokeStyle = rgba(mixc([190, 225, 255], GOLD), .22 + .2 * hy); jg.lineWidth = 1;                                  // the sphere's own outline: equator and two meridians
+    for (const m of [0, 1, 2]) {
+      jg.beginPath();
+      for (let k = 0; k <= 64; k++) {
+        const q = k / 64 * TAU, c = Math.cos(q) * RM, d = Math.sin(q) * RM;
+        const pt = m === 0 ? proj(c, 0, d) : m === 1 ? proj(c, d, 0) : proj(0, c, d);
+        k ? jg.lineTo(pt[0], pt[1]) : jg.moveTo(pt[0], pt[1]);
+      }
+      jg.stroke();
+    }
+    // HUD: a ring of ticks turning against the sphere, a dashed orbit, targeting brackets, and a scan plane sweeping through the cloud
+    jg.lineWidth = 1;
+    for (let k = 0; k < 72; k++) {
+      const q = k / 72 * TAU - a * .6, r0 = S * 1.16, r1 = r0 + (k % 6 === 0 ? 7 : 3.5);
+      jg.strokeStyle = k % 6 === 0 ? rgba(TICK, .8) : rgba(SOFT, .28);
+      jg.beginPath(); jg.moveTo(ox + r0 * Math.cos(q), oy + r0 * Math.sin(q)); jg.lineTo(ox + r1 * Math.cos(q), oy + r1 * Math.sin(q)); jg.stroke();
+    }
+    jg.setLineDash([3, 6]); jg.strokeStyle = rgba(TICK, .35); jg.beginPath(); jg.arc(ox, oy, S * 1.08, a * .8, a * .8 + TAU * .78); jg.stroke(); jg.setLineDash([]);
+    jg.strokeStyle = rgba(TICK, .75); jg.lineWidth = 1.5; const bl = 9, bm = 3;
+    const sy = oy + Math.sin(t * .9) * S * .95, dyy = sy - oy, chord = Math.sqrt(Math.max(0, S * S - dyy * dyy));
+    const sg = jg.createLinearGradient(ox - chord, 0, ox + chord, 0);
+    sg.addColorStop(0, rgba(TICK, 0)); sg.addColorStop(.5, rgba(mixc([120, 240, 255], [255, 232, 170]), .9)); sg.addColorStop(1, rgba(TICK, 0));
+    jg.strokeStyle = sg; jg.lineWidth = 1.4; jg.beginPath(); jg.moveTo(ox - chord, sy); jg.lineTo(ox + chord, sy); jg.stroke();
+    for (const p of jp) {
+      const q = proj(p.x, p.y, p.z), centre = smooth(0, .55, p.r / RM), depth = .55 + .45 * (q[2] + 1) / 2;
+      const hit = Math.max(0, 1 - Math.abs(q[1] - sy) / 9);   // points under the scan plane flare up
+      const al = Math.min(1, (.1 + .9 * centre) * depth * .85 * (1 + 2.2 * hit)), sz = (p.eig ? 1.3 : 1.7) * (.7 + .6 * depth) * (1 + .9 * hit);
+      jg.fillStyle = p.eig ? rgba(mixc([150 + 50 * depth, 205 + 30 * depth, 255], [GOLD[0] + 12 * depth, GOLD[1] + 20 * depth, GOLD[2] + 40 * depth]), al) : 'rgba(224,228,238,' + Math.min(1, al * 1.3).toFixed(3) + ')';
+      jg.fillRect(q[0] - sz / 2, q[1] - sz / 2, sz, sz);
+    }
+    if (hy > .01) {   // an H in the middle of the sphere, fading in and out with the gold phase
+      jg.globalCompositeOperation = 'source-over'; jg.textAlign = 'center'; jg.textBaseline = 'middle';
+      const dk = jg.createRadialGradient(ox, oy, 0, ox, oy, 30); dk.addColorStop(0, 'rgba(6,10,18,' + (.88 * hy).toFixed(3) + ')'); dk.addColorStop(.6, 'rgba(6,10,18,' + (.6 * hy).toFixed(3) + ')'); dk.addColorStop(1, 'rgba(6,10,18,0)');
+      jg.fillStyle = dk; jg.beginPath(); jg.arc(ox, oy, 30, 0, TAU); jg.fill();   // a dark pad so the H reads against the cloud
+      jg.font = '700 42px "Cascadia Mono",Consolas,monospace';
+      jg.shadowColor = 'rgba(240,207,128,' + (.9 * hy).toFixed(3) + ')'; jg.shadowBlur = 16;
+      jg.fillStyle = 'rgba(255,240,196,' + hy.toFixed(3) + ')'; jg.fillText('H', ox, oy + 2);
+      jg.shadowBlur = 0; jg.textBaseline = 'alphabetic';
+    }
+    const co = document.getElementById('jco'); if (co) { co.textContent = (.97 + .022 * hy + .01 * Math.sin(t * 2.1) + .005 * Math.sin(t * 5.3)).toFixed(3); }
+    // the two wavefunctions and the Jacobian-weighted density, against the radius
+    w = jW.width / dpr; h = jW.height / dpr;
+    wg.setTransform(dpr, 0, 0, dpr, 0, 0); wg.clearRect(0, 0, w, h);
+    const y0 = h * .52, A = h * .42, X = r => r / RM * w;
+    const curve = (f, col, lw) => { wg.beginPath(); for (let i = 0; i <= 120; i++) { const r = i / 120 * RM, y = y0 - A * f(r); i ? wg.lineTo(X(r), y) : wg.moveTo(X(r), y); } wg.strokeStyle = col; wg.lineWidth = lw; wg.stroke(); };
+    wg.strokeStyle = 'rgba(190,225,255,.18)'; wg.lineWidth = 1; wg.beginPath(); wg.moveTo(0, y0); wg.lineTo(w, y0); wg.stroke();
+    wg.beginPath(); for (let i = 0; i <= 120; i++) { const r = i / 120 * RM, y = y0 - A * 1.9 * (.95 * pE(r) / mE * .5 + .05 * pN(r) / mN * .5); i ? wg.lineTo(X(r), y) : wg.moveTo(X(r), y); }
+    wg.lineTo(w, y0); wg.lineTo(0, y0); wg.closePath(); wg.fillStyle = 'rgba(150,200,255,.12)'; wg.fill();      // r^2 |psi|^2, the density the sphere samples
+    const ph = reduce ? 0 : t * 1.4;
+    curve(r => Math.sqrt(.95) * psiE(r) * Math.cos(ph + 0 * r) , 'rgba(184,225,255,.95)', 1.5);
+    curve(r => Math.sqrt(.05) * psiN(r) * 2.2 * Math.cos(ph), 'rgba(226,230,240,.85)', 1.2);
+  }
+
+(function jl(){drawJac(reduce?4.2:(performance.now()-t0)/1000);requestAnimationFrame(jl)})();
+</script></body></html>
