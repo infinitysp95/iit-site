@@ -60,7 +60,9 @@
   .feat li{position:relative;padding:5px 0 5px 18px;font-size:13px;line-height:1.5;color:var(--text);opacity:.92}
   .feat li::before{content:"";position:absolute;left:2px;top:12px;width:7px;height:7px;border-radius:50%;background:var(--cyan);box-shadow:0 0 8px var(--cyan)}
   .feat a{color:var(--baby)}
-  .feat a.how{display:inline-block;margin-top:4px;padding:3px 9px;border:1px solid var(--gold);border-radius:4px;color:var(--gold);text-decoration:none;font:600 11px/1.5 var(--mono);letter-spacing:.1em;text-transform:uppercase;box-shadow:0 0 8px rgba(240,207,128,.25)}
+  .feat a.how{position:relative;display:block;width:fit-content;margin-top:8px;padding:18px 28px;overflow:hidden;border:1px solid var(--gold);border-radius:6px;color:#fff6d8;text-decoration:none;font:700 14px/1.4 var(--mono);letter-spacing:.1em;text-transform:uppercase;background:#060a12;box-shadow:0 0 10px rgba(240,207,128,.3)}
+  .feat a.how .mc{position:absolute;inset:0;width:100%;height:100%;pointer-events:none}
+  .feat a.how span{position:relative;z-index:1;text-shadow:0 0 8px #060a12,0 0 4px #060a12,0 0 2px #060a12,0 1px 2px #000}
   .feat a.how:hover{background:rgba(240,207,128,.12)}
   .feat b{display:block;font:600 11px/1.4 var(--mono);letter-spacing:.14em;text-transform:uppercase;color:var(--baby)}
   .stats{display:grid;grid-template-columns:auto 1fr;gap:4px 14px;margin:16px 0 0;padding-top:12px;border-top:1px solid var(--line);font:500 11px/1.5 var(--mono);letter-spacing:.14em;text-transform:uppercase;color:var(--muted)}
@@ -97,7 +99,7 @@
     <p class="desc">The fast, lightweight toolkit for Illyriad on your phone: everything you need to trade, plan and build your cities behind one clean menu.</p>
     <ul class="feat">
       <li><b>Dark-Themed UI</b> Sleek theme, further customizable in Settings.</li>
-      <li><b>Trade Send</b> Send saved trades from city or hubs. <a class="how" href="trade-send/">How to use Trade Send &rsaquo;</a></li>
+      <li><b>Trade Send</b> Send saved trades from city or hubs. <a class="how" href="trade-send/"><canvas class="mc" aria-hidden="true"></canvas><span>How to use Trade Send &rsaquo;</span></a></li>
       <li><b>Prestige Send</b> Split Wood, Clay, Iron and Stone by percentage and load the order in seconds.</li>
       <li><b>City Grid</b> Theme-centered City Grid. Credit to <a href="https://bazoon.town/r/userscripts/" target="_blank" rel="noopener">Bazoon</a>, whose Town Dropdown Rework started the idea; his standalone version is on his page.</li>
       <li><b>Map Tools</b> Show 5-square and 10-square radius boundaries on the map, keep notes on every square, and check the distance from any square to all your cities.</li>
@@ -126,7 +128,7 @@
     <ul class="feat">
       <li><b>Dark-Themed UI</b> Eight themes, plenty of options to customize to your preferences.</li>
       <li><b>Dashboard</b> All-in-one empire and inventory management view. After you update each city, see which cities are running negative and when each one will run out of resources. Code Red flags the key resources you are running low on and shows them on your City Grid cards too.</li>
-      <li><b>Trade Send, Hub Send and Prestige Send</b> Send saved trades from a city or the hubs, and split resources by percentage. <a class="how" href="trade-send/">How to use Trade Send &rsaquo;</a></li>
+      <li><b>Trade Send, Hub Send and Prestige Send</b> Send saved trades from a city or the hubs, and split resources by percentage. <a class="how" href="trade-send/"><canvas class="mc" aria-hidden="true"></canvas><span>How to use Trade Send &rsaquo;</span></a></li>
       <li><b>Pop Requirements</b> The population each city needs (corrections updated Nov 2026), with a copy button for Excel.</li>
       <li><b>Mail Search, City Grid and Map Tools</b> Search your mail, theme-centered City Grid and radius boundaries on the map.</li>
       <li><b>Pin Spells and Marauder Calculator</b> Pin spells on the Cast Spell page and use the updated Marauder Calculator for hunting. The Marauder Calculator is included in collaboration with Bolism and with his permission.</li>
@@ -285,6 +287,42 @@
     }
     size(); addEventListener('resize', size); setTimeout(size, 300); requestAnimationFrame(loop);
   })();
+})();
+</script>
+<script>
+// mini quantum corral behind the "How to use" buttons: a ring of atoms with the standing-wave height field, turning slowly
+(() => {
+  const cvs = [...document.querySelectorAll('canvas.mc')]; if (!cvs.length) return;
+  const reduce = matchMedia('(prefers-reduced-motion: reduce)').matches, N = 24, ROWS = 14, PTS = 44, EXT = 1.12, TB = 300;
+  const J = (m, x) => { let a = 0; const M = 24; for (let i = 0; i < M; i++) { const q = (i + .5) * Math.PI / M; a += Math.cos(m * q - x * Math.sin(q)); } return a / M; };
+  const A0 = new Float32Array(TB), A1 = new Float32Array(TB), B1 = new Float32Array(TB), C2 = new Float32Array(TB);
+  for (let i = 0; i < TB; i++) { const u = i / (TB - 1) * EXT, env = u <= .97 ? 1 : Math.exp(-(u - .97) * 9); A0[i] = J(0, 2.4048 * u) * env; A1[i] = J(0, 5.5201 * u) * env; B1[i] = J(1, 3.8317 * u) * env; C2[i] = J(2, 5.1356 * u) * env; }
+  const hAt = (u, v, t, rot) => {
+    const c = Math.cos(rot), sn = Math.sin(rot), uu = u * c + v * sn, vv = -u * sn + v * c, r = Math.hypot(uu, vv), i = Math.min(TB - 1, Math.round(r / EXT * (TB - 1))), th = Math.atan2(vv, uu);
+    let h = Math.pow(Math.cos(t * .9) * A0[i] + .75 * Math.cos(t * 1.7 + 1) * A1[i] + .55 * B1[i] * Math.cos(th - t * .6) + .4 * C2[i] * Math.cos(2 * th + t * .45), 2) * 1.5;
+    if (r > .8 && r < 1.2) { const idx = ((th / (Math.PI * 2) * N) % N + N) % N, f = idx - Math.round(idx), arc = Math.abs(f) * (Math.PI * 2 / N) * r, dr = r - 1; h += 1.15 * Math.exp(-(arc * arc + dr * dr) / .0045); }
+    return h;
+  };
+  function drawOne(cv, t) {
+    const dpr = Math.min(devicePixelRatio || 1, 2), w = cv.clientWidth, h = cv.clientHeight; if (!w) return;
+    if (cv.width !== Math.round(w * dpr)) { cv.width = Math.round(w * dpr); cv.height = Math.round(h * dpr); }
+    const g = cv.getContext('2d'); g.setTransform(dpr, 0, 0, dpr, 0, 0); g.clearRect(0, 0, w, h); g.globalCompositeOperation = 'lighter';
+    const sx = w * .46, sy = sx * .2, hs = sx * .2, cx = w / 2, cy = h * .62, rot = t * .35;
+    for (let rI = 0; rI < ROWS; rI++) {
+      const v = -EXT + 2 * EXT * rI / (ROWS - 1), vis = 1 - Math.pow(Math.abs(v) / EXT, 4) * .6; let px = 0, py = 0;
+      for (let k = 0; k <= PTS; k++) {
+        const u = -EXT + 2 * EXT * k / PTS, hh = hAt(u, v, t, rot), x = cx + u * sx, y = cy + v * sy - hh * hs;
+        if (k) { const wv = Math.min(1, hh * 1.1); g.strokeStyle = 'rgba(' + Math.round(45 + 150 * wv) + ',' + Math.round(200 + 50 * wv) + ',255,' + (vis * (.2 + .5 * wv)).toFixed(3) + ')'; g.lineWidth = .8; g.beginPath(); g.moveTo(px, py); g.lineTo(x, y); g.stroke(); }
+        px = x; py = y;
+      }
+    }
+    for (let i = 0; i < N; i++) {
+      const a = i / N * Math.PI * 2 + rot, u = Math.cos(a), v = Math.sin(a), x = cx + u * sx, y = cy + v * sy - (1.15 + hAt(u, v, t, rot)) * hs, p = (.75 + .25 * Math.sin(t * 2 + i * .7)) * (v < 0 ? .55 : 1), rr = 4;
+      const gr = g.createRadialGradient(x, y, 0, x, y, rr); gr.addColorStop(0, 'rgba(255,255,255,' + (.95 * p) + ')'); gr.addColorStop(.4, 'rgba(120,235,255,' + (.6 * p) + ')'); gr.addColorStop(1, 'rgba(45,226,230,0)');
+      g.fillStyle = gr; g.beginPath(); g.arc(x, y, rr, 0, Math.PI * 2); g.fill();
+    }
+  }
+  (function loop(ms) { const t = reduce ? 4 : ms / 1000; cvs.forEach(c => drawOne(c, t)); requestAnimationFrame(loop); })(0);
 })();
 </script>
 </body>
