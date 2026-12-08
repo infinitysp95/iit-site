@@ -4,18 +4,18 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Welcome to the Infinite Universe</title>
-<meta name="description" content="Welcome to the Infinite Universe: a superposition of the eigenstate and the normal state, with the eigenstate at probability 0.95.">
+<meta name="description" content="Welcome to the Infinite Universe: a superposition of the hyper and the normal state, with the hyper at probability 0.95.">
 <style>
   /* The Dashboard look: navy page, glass panels with a faint cyan grid and glow, cyan accent, 13 px Segoe UI */
   :root{
-    --page:#060a12; --panel:#0d1626; --line:#1c3350; --edge:#1f4a6e; --text:#d6e6f7; --bold:#eaf3ff; --muted:#7f95ad;
+    --page:#000; --panel:#0d1626; --line:#1c3350; --edge:#1f4a6e; --text:#d6e6f7; --bold:#eaf3ff; --muted:#7f95ad;
     --cyan:#2de2e6; --baby:#b8e3fb; --violet:#a66bff;
     --font:'Segoe UI',Arial,sans-serif; --mono:"Cascadia Mono","Consolas","SFMono-Regular",monospace;
   }
   *{box-sizing:border-box}
   html,body{margin:0;height:100%;overflow:hidden;color:var(--text);font:13px/1.5 var(--font);
     background:
-      radial-gradient(900px 520px at 78% -8%,#10223d,transparent 62%),
+      radial-gradient(900px 520px at 78% -8%,#000,transparent 62%),
       linear-gradient(rgba(45,226,230,.03) 1px,transparent 1px) 0 0/auto 36px,
       linear-gradient(90deg,rgba(45,226,230,.03) 1px,transparent 1px) 0 0/36px auto,
       var(--page)}
@@ -36,8 +36,10 @@
   @media (max-width:760px){.eq{top:44%}}
   canvas#q{position:fixed;inset:0;width:100%;height:100%;display:block}
   canvas.corral{position:fixed;display:block;pointer-events:none;opacity:.95;-webkit-mask-image:radial-gradient(ellipse 50% 50% at 50% 50%,#000 62%,transparent 100%);mask-image:radial-gradient(ellipse 50% 50% at 50% 50%,#000 62%,transparent 100%)}
-  body.entering .corral{opacity:0;transition:opacity .6s}
-  .vignette{position:fixed;inset:0;pointer-events:none;background:radial-gradient(ellipse at 60% 42%,transparent 50%,rgba(6,10,18,.62) 100%)}
+  /* entering the portal: the corral moves to the centre, behind ACCESS GRANTED, drawn dark so it shows on the bright flash */
+  body.entering .corral{z-index:5;animation:corin 1.1s ease-out forwards}
+  @keyframes corin{0%,35%{opacity:0}100%{opacity:.95}}
+  .vignette{position:fixed;inset:0;pointer-events:none;background:radial-gradient(ellipse at 60% 42%,transparent 50%,rgba(0,0,0,.62) 100%)}
 
   .panel{position:relative;border:1px solid var(--line);border-radius:6px;padding:14px 16px 16px;
     background:
@@ -66,6 +68,7 @@
   .bar{height:7px;border-radius:4px;background:#08111e;border:1px solid var(--line);overflow:hidden}
   .bar i{display:block;height:100%;width:0;border-radius:3px;transition:width 1.6s cubic-bezier(.2,.8,.2,1)}
   .bar .e{background:linear-gradient(90deg,#12304a,var(--cyan));box-shadow:0 0 10px rgba(45,226,230,.55)}
+  .row.hy span{color:#f0cf80;text-shadow:0 0 10px rgba(240,207,128,.85),0 0 20px rgba(240,207,128,.45)}
   .bar .n{background:linear-gradient(90deg,#3a4558,#cdd3e0)}
 
   .enter{display:block;width:100%;margin-top:18px;padding:11px 14px;font:600 13px/1 var(--font);letter-spacing:.24em;text-transform:uppercase;text-align:center;
@@ -79,9 +82,24 @@
   .veil{position:fixed;inset:0;pointer-events:none;opacity:0;transition:opacity 1.3s ease-in;
     background:radial-gradient(circle at var(--vx,60%) var(--vy,42%),#fff 0%,#d4f1ff 22%,#6fd6ff 50%,rgba(45,226,230,.0) 82%)}
   body.entering .veil{opacity:1}
+  /* ACCESS GRANTED: no box; a soft dark-blue haze that melts into the flash, white-cyan letters that scan in, and */
+  .granted{z-index:6;position:fixed;left:60%;top:42%;transform:translate(-50%,-50%);pointer-events:none;opacity:0;white-space:nowrap;text-align:center;overflow:hidden;
+    padding:34px 90px 34px calc(90px + .42em);
+    background:radial-gradient(ellipse 50% 50% at 50% 50%,rgba(6,22,46,.34) 0%,rgba(6,22,46,.22) 35%,rgba(6,22,46,.07) 70%,rgba(6,22,46,0) 100%);
+    font:600 clamp(20px,3vw,42px)/1 var(--mono);letter-spacing:.42em;color:#e9fdff;text-shadow:0 0 10px rgba(255,236,170,.95),0 0 26px rgba(255,236,170,.6);transition:opacity .3s}
+  .granted .gt{display:inline-block}
+  .granted .sc{position:absolute;top:0;bottom:0;left:-40%;width:40%;background:linear-gradient(100deg,transparent,rgba(160,245,255,.45),transparent);transform:skewX(-20deg)}
+  body.entering .granted{opacity:1;transition:opacity .4s .5s}
+  body.entering .granted .gt{animation:gtin .7s steps(14,end) .55s both,gtflick 1.1s linear 1.25s infinite}
+  body.entering .granted .sc{animation:gtsweep .9s ease-in-out 1.2s both}
+  @keyframes gtin{from{clip-path:inset(0 100% 0 0)}to{clip-path:inset(0 0 0 0)}}
+  @keyframes gtflick{0%,100%{opacity:1}46%{opacity:1}50%{opacity:.72}54%{opacity:1}}
+  @keyframes gtsweep{from{left:-40%}to{left:120%}}
   body.entering .panel,body.entering .eq{opacity:0;transition:opacity .6s}
   .side{position:fixed;right:clamp(16px,3vw,48px);top:clamp(16px,4vh,44px);width:19rem;display:flex;flex-direction:column;gap:14px}
   .states{padding-bottom:12px}
+  .side .panel,.hero{background:rgba(0,0,0,.85)}
+  .side .hd{color:#f0cf80}
   .stlist{position:relative;margin-top:12px}
   .st{display:grid;grid-template-columns:3rem 6rem 1fr;align-items:center;gap:6px;height:26px;padding:0 8px 0 24px;white-space:nowrap;border-left:2px solid transparent;border-radius:3px;
     font:500 13px/1 var(--mono);color:var(--muted);transition:background .25s,color .25s,border-color .25s}
@@ -129,12 +147,13 @@
 </div>
 <div class="vignette"></div>
 <div class="veil" id="veil"></div>
+<div class="granted" id="granted"><span class="gt">ACCESS GRANTED</span><span class="sc"></span></div>
 
 <section class="panel hero">
   <div class="hd"><span class="dot"></span>Quantum State<span class="r">infinitysp.net</span></div>
-  <p class="ket">|&psi;&rang; = &radic;0.95 |eigenstate&rang; + &radic;0.05 |normal&rang;</p>
+  <p class="ket">|&psi;&rang; = &Delta; |hyper&rang; + &Epsilon; |normal&rang;</p>
   <div class="meter">
-    <div class="row"><span>eigenstate</span><b>P = 0.95</b></div>
+    <div class="row hy"><span>hyper</span><b>P = 0.95</b></div>
     <div class="bar"><i class="e" id="be"></i></div>
     <div class="row"><span>normal</span><b>P = 0.05</b></div>
     <div class="bar"><i class="n" id="bn"></i></div>
@@ -157,7 +176,7 @@
   <div class="hd" style="letter-spacing:.12em">Probability</div>
   <canvas id="jsph"></canvas>
   <canvas id="jwav"></canvas>
-  <div class="jr"><span>Eigen</span><b class="ce">95.0%</b><span>Normal</span><b class="cn">5.0%</b><span>Coherence</span><b id="jco">0.970</b><span>Status</span><b id="jst">Locked</b></div>
+  <div class="jr"><span>Hyper</span><b class="ce">95.0%</b><span>Normal</span><b class="cn">5.0%</b><span>Coherence</span><b id="jco">0.970</b><span>Status</span><b id="jst">Locked</b></div>
 </aside>
 </div>
 
@@ -211,6 +230,7 @@
     if (entering) return;
     entering = true; enterT = time();
     veil.style.setProperty('--vx', (cx / W * 100).toFixed(1) + '%'); veil.style.setProperty('--vy', (cy / H * 100).toFixed(1) + '%');
+    const gr = document.getElementById('granted'); gr.style.left = (cx / W * 100).toFixed(1) + '%'; gr.style.top = (cy / H * 100).toFixed(1) + '%';
     document.body.classList.add('entering');
     setTimeout(() => {
       if (PORTAL_URL || PORTAL_TARGET) { location.href = PORTAL_URL || PORTAL_TARGET; return; }
@@ -407,6 +427,18 @@
     curve(r => Math.sqrt(.05) * psiN(r) * 2.2 * Math.cos(ph), 'rgba(226,230,240,.85)', 1.2);
   }
 
+  // the letters S and P, each a soft-edged mask (0 to 1): the envelopes of the two wave functions that collide in the tunnel core
+  const SPW = 240, SPH = 130, spS = new Float32Array(SPW * SPH), spP = new Float32Array(SPW * SPH);
+  (function () {
+    for (const [arr, ch, x] of [[spS, 'S', 86], [spP, 'P', 154]]) {
+      const mc = document.createElement('canvas'); mc.width = SPW; mc.height = SPH;
+      const mg = mc.getContext('2d'); mg.filter = 'blur(7px)';
+      mg.font = '900 124px "Segoe UI",Arial,sans-serif'; mg.textAlign = 'center'; mg.textBaseline = 'middle'; mg.fillStyle = '#fff'; mg.fillText(ch, x, SPH / 2 + 6);
+      const d = mg.getImageData(0, 0, SPW, SPH).data;
+      for (let n = 0; n < arr.length; n++) arr[n] = Math.pow(d[n * 4 + 3] / 255, 1.5);   // soft falloff, so the letters have no hard edge
+    }
+  })();
+
   function draw() {
     const t = reduce ? 4.2 : time();
     mouse.x += (mouse.tx - mouse.x) * .04; mouse.y += (mouse.ty - mouse.y) * .04;
@@ -516,6 +548,62 @@
       g.strokeStyle = sg; g.lineWidth = 1; g.beginPath(); g.moveTo(cx - dx, cy - dy); g.lineTo(cx + dx, cy + dy); g.stroke();
     }
 
+    let spVis = 0;   // how visible SP is, so the infinity sign gives way to it
+    // ---- SP (superposition) in the tunnel core: S (hyper, cyan) is a wave function coming from the left, P (normal, white) one from the right; they collide in the middle, where their waves add and cancel ----
+    {
+      const tc = t % 14, fe = smooth(.5, 2.5, tc) * (1 - smooth(8, 12, tc)) * (1 - smooth(0, .4, ph)), cv = smooth(1.5, 5.5, tc);   // cv = 1 when they have met; after that SP stays put and fades into the tunnel
+      spVis = fe;
+      if (fe > .01) {
+        const Wd = m * .46, sc = Wd / SPW, x0 = cx - Wd / 2, Hd = SPH * sc, y0 = cy - Hd / 2, R = 40, k = TAU / (SPW / 13), tt = reduce ? 1.3 : t, away = (1 - cv) * SPW * 1.1, amp = sc * 3.4;
+        g.globalCompositeOperation = 'source-over';
+        const pad = g.createRadialGradient(cx, cy, 0, cx, cy, Wd * .55);
+        pad.addColorStop(0, 'rgba(0,0,0,' + (.3 * fe).toFixed(3) + ')'); pad.addColorStop(.6, 'rgba(0,0,0,' + (.16 * fe).toFixed(3) + ')'); pad.addColorStop(1, 'rgba(0,0,0,0)');
+        g.fillStyle = pad; g.beginPath(); g.arc(cx, cy, Wd * .55, 0, TAU); g.fill();
+        g.globalCompositeOperation = 'lighter'; g.lineWidth = 1.2;
+        const lo = -SPW * 1.2, hi = SPW * 2.2, NP = 260;
+        for (let r = 0; r < R; r++) {
+          const my = Math.min(SPH - 1, Math.floor((r + .5) / R * SPH)), ry = y0 + (r + .5) / R * Hd;
+          let px = 0, py = 0;
+          for (let q = 0; q <= NP; q++) {
+            const mx = lo + q / NP * (hi - lo), is = Math.round(mx + away), ip = Math.round(mx - away);   // S is shifted to the left, P to the right
+            const aS = is >= 0 && is < SPW ? spS[my * SPW + is] : 0, aP = ip >= 0 && ip < SPW ? spP[my * SPW + ip] : 0;
+            const x = x0 + mx * sc;
+            const wv = aS * Math.sin(k * mx - 2.2 * tt + .35 * r) + aP * Math.sin(k * mx + 2.2 * tt - .35 * r);   // S travels right, P travels left: where they overlap the waves interfere
+            const y = ry - amp * wv, a = aS + aP;
+            if (q && a > .03) {
+              const both = Math.min(aS, aP) * 2, wS = aS / (a + 1e-6), b = Math.min(1, both + .0);
+              const cr = mix(mix(148, 184, wS), 210, b) | 0, cg = mix(mix(190, 227, wS), 240, b) | 0, cb = mix(mix(220, 251, wS), 255, b) | 0;   // S baby blue, P the same blue a shade darker, where they overlap a lighter baby blue
+              g.strokeStyle = 'rgba(' + cr + ',' + cg + ',' + cb + ',' + (fe * .8 * Math.min(1, a * 1.15) * (.5 + .5 * Math.min(1, Math.abs(wv)))).toFixed(3) + ')';
+              g.beginPath(); g.moveTo(px, py); g.lineTo(x, y); g.stroke();
+            }
+            px = x; py = y;
+          }
+        }
+        // the collision: a flash where the two meet and rings of ripples leaving it
+        const hit = (tc - 5.5) / 3;
+        if (hit > 0 && hit < 1) {
+          const fl = (1 - hit) * (1 - hit), rg = g.createRadialGradient(cx, cy, 0, cx, cy, Wd * .3);
+          rg.addColorStop(0, 'rgba(255,236,170,' + (.5 * fl * fe).toFixed(3) + ')'); rg.addColorStop(1, 'rgba(184,227,251,0)');
+          g.fillStyle = rg; g.fillRect(cx - Wd * .3, cy - Wd * .3, Wd * .6, Wd * .6);
+          for (let n = 0; n < 3; n++) { const h2 = hit - n * .12; if (h2 <= 0) continue; g.strokeStyle = 'rgba(184,227,251,' + (.55 * (1 - h2) * fe).toFixed(3) + ')'; g.lineWidth = 1.4; g.beginPath(); g.ellipse(cx, cy, Wd * .62 * h2, Hd * .8 * h2, 0, 0, TAU); g.stroke(); }
+        }
+      }
+    }
+
+    // ---- the infinity sign at the centre of the tunnel: a lemniscate in the colour of the tunnel's rings with a light white glow; it gives way to SP while SP is shown ----
+    {
+      const ia = (1 - .9 * spVis) * (1 - smooth(0, .4, ph)), a0 = m * .075 * (1 + .03 * Math.sin(t * 1.3));
+      if (ia > .01) {
+        const lem = () => { g.beginPath(); for (let q = 0; q <= 120; q++) { const u = q / 120 * TAU, d = 1 + Math.sin(u) * Math.sin(u); const x = cx + a0 * Math.cos(u) / d, y = cy + a0 * Math.sin(u) * Math.cos(u) / d; q ? g.lineTo(x, y) : g.moveTo(x, y); } g.closePath(); };
+        g.globalCompositeOperation = 'source-over'; lem(); g.lineWidth = 12; g.strokeStyle = 'rgba(0,0,0,' + (.35 * ia).toFixed(3) + ')'; g.stroke();   // a dark underlay so it reads against the bright core
+        g.globalCompositeOperation = 'lighter';
+        lem(); g.lineWidth = 26; g.strokeStyle = 'rgba(255,255,255,' + (.07 * ia).toFixed(3) + ')'; g.stroke();   // white glow
+        lem(); g.lineWidth = 14; g.strokeStyle = 'rgba(255,255,255,' + (.14 * ia).toFixed(3) + ')'; g.stroke();
+        lem(); g.lineWidth = 7; g.strokeStyle = rgba(NEAR, .95 * ia); g.stroke();   // the ring colour
+        lem(); g.lineWidth = 2; g.strokeStyle = 'rgba(255,255,255,' + (.6 * ia).toFixed(3) + ')'; g.stroke();
+      }
+    }
+
     // ---- the wavefunction meeting a barrier: oscillates, decays inside, and comes out smaller ----
     {
       const y0 = H * .88, A = clamp(H * .07, 26, 64);
@@ -614,11 +702,17 @@
     let h = psi * psi * 1.5;
     return h;
   };
+  const grantedEl = document.getElementById('granted');
   function frame(t) {
+    const en = document.body.classList.contains('entering');
+    if (en) {   // behind ACCESS GRANTED, centred on the tunnel's core
+      const gx = parseFloat(grantedEl.style.left) / 100 * innerWidth, gy = parseFloat(grantedEl.style.top) / 100 * innerHeight;
+      if (isFinite(gx) && isFinite(gy)) { cv.style.left = Math.round(gx - W / 2) + 'px'; cv.style.top = Math.round(gy - H / 2) + 'px'; }
+    } else { cv.style.top = Math.round(innerHeight - H * .72) + 'px'; cv.style.left = Math.round(innerWidth * (innerWidth > 760 ? .6 : .5) - W / 2) + 'px'; }
     g.setTransform(dpr, 0, 0, dpr, 0, 0); g.clearRect(0, 0, W, H);
     const cx = W / 2, cy = H * .5;
-    const col = (h, k) => { const w = Math.min(1, h * 1.1); return 'rgba(' + Math.round(45 + 150 * w) + ',' + Math.round(200 + 50 * w) + ',255,' + (k * (.16 + .5 * w)).toFixed(3) + ')'; };
-    g.globalCompositeOperation = 'lighter';
+    const col = (h, k) => { const w = Math.min(1, h * 1.1); return en ? 'rgba(' + Math.round(10 + 20 * w) + ',' + Math.round(60 + 60 * w) + ',' + Math.round(120 + 60 * w) + ',' + (k * (.35 + .6 * w)).toFixed(3) + ')' : 'rgba(' + Math.round(45 + 150 * w) + ',' + Math.round(200 + 50 * w) + ',255,' + (k * (.16 + .5 * w)).toFixed(3) + ')'; };
+    g.globalCompositeOperation = en ? 'source-over' : 'lighter';
     for (let rI = 0; rI < ROWS; rI++) {
       const v = -EXT + 2 * EXT * rI / (ROWS - 1), vis = 1 - Math.pow(Math.abs(v) / EXT, 4) * .6, X = [], Y = [], Hh = [];
       for (let k = 0; k <= PTS; k++) {
@@ -626,23 +720,23 @@
         let h = hAt(u, v, t);
         // the ring atoms as sharp peaks
         const r = Math.hypot(u, v);
-        if (r > .8 && r < 1.2) { const an = Math.atan2(v, u), idx = ((an / (Math.PI * 2) * N) % N + N) % N, f = idx - Math.round(idx), arc = Math.abs(f) * (Math.PI * 2 / N) * r, dr = r - 1; h += 1.15 * Math.exp(-(arc * arc + dr * dr) / .0022); }
+        if (!en && r > .8 && r < 1.2) { const an = Math.atan2(v, u), idx = ((an / (Math.PI * 2) * N) % N + N) % N, f = idx - Math.round(idx), arc = Math.abs(f) * (Math.PI * 2 / N) * r, dr = r - 1; h += 1.15 * Math.exp(-(arc * arc + dr * dr) / .0022); }
         X.push(cx + u * sx); Y.push(cy + v * sy - h * amp * .42); Hh.push(h);
       }
       // hide what is behind: fill under the row with the dark page tint
       g.beginPath(); g.moveTo(X[0], Y[0]); for (let k = 1; k <= PTS; k++) g.lineTo(X[k], Y[k]);
       for (let k = PTS; k >= 0; k--) g.lineTo(X[k], Y[k] + 26);
-      g.closePath(); g.fillStyle = 'rgba(2,10,24,.16)'; g.fill();   // only a faint tint under each row: the page and the tunnel show through like a hologram
+      g.closePath(); if (!en) { g.fillStyle = 'rgba(2,10,24,.16)'; g.fill(); }   // only a faint tint under each row: the page and the tunnel show through like a hologram
       for (let k = 0; k < PTS; k++) {
         g.strokeStyle = col((Hh[k] + Hh[k + 1]) / 2, vis); g.lineWidth = .7 + Math.min(1.2, Hh[k] * .6);
         g.beginPath(); g.moveTo(X[k], Y[k]); g.lineTo(X[k + 1], Y[k + 1]); g.stroke();
       }
     }
     // the atoms: glowing tips on the ring
-    for (let i = 0; i < N; i++) {
+    for (let i = 0; i < (en ? 0 : N); i++) {   // no ring of atoms behind ACCESS GRANTED, only the wave
       const u = atoms[i][0], v = atoms[i][1], x = cx + u * sx, y = cy + v * sy - (1.15 + hAt(u, v, t)) * amp * .42, back = v < 0 ? .55 : 1, p = (.75 + .25 * Math.sin(t * 2 + i * .7)) * back, rr = sx * .03;
       const gr = g.createRadialGradient(x, y, 0, x, y, rr * 2.4);
-      gr.addColorStop(0, 'rgba(255,255,255,' + (.95 * p) + ')'); gr.addColorStop(.3, 'rgba(120,235,255,' + (.7 * p) + ')'); gr.addColorStop(1, 'rgba(45,226,230,0)');
+      if (en) { gr.addColorStop(0, 'rgba(255,255,255,' + (.95 * p) + ')'); gr.addColorStop(.25, 'rgba(20,100,160,' + (.85 * p) + ')'); gr.addColorStop(1, 'rgba(10,60,120,0)'); } else { gr.addColorStop(0, 'rgba(255,255,255,' + (.95 * p) + ')'); gr.addColorStop(.3, 'rgba(120,235,255,' + (.7 * p) + ')'); gr.addColorStop(1, 'rgba(45,226,230,0)'); }
       g.fillStyle = gr; g.beginPath(); g.arc(x, y, rr * 2.4, 0, Math.PI * 2); g.fill();
     }
     g.globalCompositeOperation = 'source-over';
