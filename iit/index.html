@@ -65,6 +65,19 @@
   .feat a.how:hover{background:rgba(240,207,128,.12)}
   .feat b{display:block;font:600 11px/1.4 var(--mono);letter-spacing:.14em;text-transform:uppercase;color:var(--baby)}
   .feat b.sub{margin-top:6px;color:#a89968}
+  .new{margin:14px 0 0;border:1px solid var(--line);border-radius:6px;background:rgba(0,0,0,.35)}
+  .new summary{cursor:pointer;list-style:none;padding:10px 14px;font:600 11px/1.4 var(--mono);letter-spacing:.14em;text-transform:uppercase;color:var(--baby)}
+  .new summary::-webkit-details-marker{display:none}
+  .new summary::after{content:"+";float:right;color:#a89968}
+  .new[open] summary::after{content:"-"}
+  .new summary span{color:#a89968}
+  .new .wn{padding:0 14px 10px}
+  .new h4{margin:10px 0 0;font:600 11px/1.4 var(--mono);letter-spacing:.14em;text-transform:uppercase;color:#a89968}
+  .new h4.fx{color:#cfcfcf}
+  .new ul{margin:4px 0 0;padding:0;list-style:none}
+  .new li{position:relative;padding:4px 0 4px 18px;font-size:13px;line-height:1.5;color:#cfcfcf}
+  .new li::before{content:"";position:absolute;left:2px;top:11px;width:6px;height:6px;border-radius:50%;background:var(--cyan);box-shadow:0 0 8px var(--cyan)}
+  .new h4.fx + ul li::before{background:#8a8a8a;box-shadow:none}
   .stats{display:grid;grid-template-columns:auto 1fr;gap:4px 14px;margin:16px 0 0;padding-top:12px;border-top:1px solid var(--line);font:500 11px/1.5 var(--mono);letter-spacing:.14em;text-transform:uppercase;color:#cfcfcf}
   .stats b{font-weight:600;letter-spacing:.06em;color:#cfcfcf}
   .go{color:var(--gold)!important;text-shadow:0 0 8px rgba(240,207,128,.5)}
@@ -96,16 +109,41 @@
     <div class="hd"><span class="dot"></span>Portal Open<span class="r">Now Available</span></div>
     <h1>IIT Lite</h1>
     <p class="sub">ISP Illy Tools &middot; Phone Bundle</p>
-    <p class="desc">The fast, lightweight toolkit for Illyriad on your phone: everything you need to trade, plan and build your cities behind one clean menu. Build your own toolkit. Switch off what you do not need in Settings.</p>
+    <p class="desc">The fast, lightweight toolkit for Illyriad on your phone: everything you need to trade, plan and build your cities behind one clean menu. Over a dozen tools developed. Build your own toolkit. Switch off what you do not need in Settings.</p>
+    <details class="new">
+      <summary>What&rsquo;s New <span>&middot; 1.0.21 &middot; 10 Dec 2026</span></summary>
+      <div class="wn">
+        <h4>New</h4>
+        <ul>
+          <li>A cleaner UI: larger font, menus built for mobile, and one-tap icons for Mail, Calculators and Settings.</li>
+          <li>Four calculators, one tap away: Marauder, Distance, Forment Unrest and Optimize Vans.</li>
+          <li>The Empire Dashboard is back, with tap-to-open Settings. New tracking features on Dashboard: Crafting and Bldg Lvl.</li>
+          <li>Adjust any menu to fit your phone: width, height and position.</li>
+          <li>Search Mail and Notifications has expanded functionality. Save mail before it is auto-deleted in 7 days.</li>
+          <li>Dock PC is expanded: a chat with an unread message blinks.</li>
+          <li>GM Name Color: pick your own color for GM names in chat.</li>
+        </ul>
+        <h4 class="fx">Bugs Fixed</h4>
+        <ul>
+          <li>Alliance Chat no longer blinks tan.</li>
+          <li>City Grid opens right below the city dropdown and closes it.</li>
+          <li>Dock PC: the Send button works again.</li>
+          <li>Mail and notification results show real town and place names.</li>
+          <li>Army page buttons follow your theme, and the Military chat Send button is smaller.</li>
+          <li>Player and alliance pages are readable in every theme.</li>
+        </ul>
+      </div>
+    </details>
     <ul class="feat">
       <li><b>Dark-Themed UI</b> Eight themes, plenty of options to customize to your preferences.</li>
+      <li><b>Dashboard</b> All-in-one empire and inventory management view. After you update each city, see which cities are running negative and when each one will run out of resources. Code Red flags the key resources you are running low on and shows them on your City Grid cards too. <a class="how" href="dashboard/"><canvas class="mc" aria-hidden="true"></canvas><span>How to use the Dashboard &rsaquo;</span></a></li>
       <li><b>Prestige Send, Trade Send and Hub Send</b> Single click to send (instead of 2 clicks as with DurcTools) with improved UI. One-click to send per city. Or bookmark your frequent sends as presets. Send from city or hub. <a class="how" href="trade-send/"><canvas class="mc" aria-hidden="true"></canvas><span>How to use Trade Send &rsaquo;</span></a></li>
       <li><b>City Grid</b> Use the theme-centered City Grid. Credit to <a href="https://bazoon.town/r/userscripts/" target="_blank" rel="noopener">Bazoon</a>, whose Town Dropdown Rework started the idea; his standalone version is on his page.</li>
       <li><b>City Tools</b> <b class="sub">Building Levels</b> Display your current building level to track your city building. Customizable in your choice of color, border, shape and opacity in Settings.</li>
       <li><b>Map Tools</b> <b class="sub">Notes</b> Add notes to any square of the World Map. On the phone, long press a square (about half a second, without moving your finger) to add a note. A double tap does not work, because the phone zooms the page. <b class="sub">Radius Circles</b> Display the 5-square and 10-square radius around your cities. <b class="sub">Check Distance</b> Check the distance from any square to all your cities.</li>
       <li><b>Search Mail and Notifications</b> Search your mail and notifications.</li>
       <li><b>Pin Spells</b> Pin spells on the Cast Spell page. Credit to <a href="https://bazoon.town/r/userscripts/" target="_blank" rel="noopener">Bazoon</a> for the original Magic Pinning; his standalone version is on his page.</li>
-      <li><b>Marauder Calculator (Beta)</b> Use the updated Marauder Calculator for hunting. The Marauder Calculator is included in collaboration with Bolism and with his permission.</li>
+      <li><b>Calculators</b> <b class="sub">Marauder Calculator (Beta)</b> Use the updated Marauder Calculator for hunting. The Marauder Calculator is included in collaboration with Bolism and with his permission. <b class="sub">Distance Calculator</b> Select two squares with a simple click and quickly calculate the distance between them. <b class="sub">Forment Unrest Calculator</b> Work out the research and gold cost to remove sovereignty from a square. <b class="sub">Optimize Vans</b> Optimize your building: find the optimal van sets it takes to bring every building in a city to Level 20. Click to Prestige Send to use the optimized distribution for your current city build.</li>
       <li><b>Dock PC</b> Dock your private chats into a Chat tab. It's no longer a floating mess. Switch it on in Settings.</li>
     </ul>
     <div class="stats">
@@ -126,17 +164,40 @@
     <div class="hd"><span class="dot"></span>Public Release<span class="r">Now Available</span></div>
     <h1>IIT Stable</h1>
     <p class="sub">ISP Illy Tools &middot; Desktop Bundle</p>
-    <p class="desc">The public release of the full toolkit for Illyriad on your computer, with the same dark theme and every tool of IIT Lite. Hundreds of choices on settings. Customize it to your own play. Only need some of the tools? Switch the rest off in Settings.</p>
+    <p class="desc">The public release of the full toolkit for Illyriad on your computer, with the same dark theme and every tool of IIT Lite. Over a dozen tools developed. Hundreds of choices on settings. Customize it to your own play. Only need some of the tools? Switch the rest off in Settings.</p>
+    <details class="new">
+      <summary>What&rsquo;s New <span>&middot; 1.0.6 &middot; 10 Dec 2026</span></summary>
+      <div class="wn">
+        <h4>New</h4>
+        <ul>
+          <li>A cleaner UI: one-tap icons for Mail, Calculators, Map Scanner and Settings.</li>
+          <li>Four calculators, one tap away: Marauder, Distance, Forment Unrest and Optimize Vans.</li>
+          <li>Military Presets: set naming presets for new armies, divisions and commanders.</li>
+          <li>New tracking features on Dashboard: Troops Armies, Crafting and Bldg Lvl, plus compact views of T2 Prod and Troops Prod.</li>
+          <li>Search Mail and Notifications has expanded functionality. Save mail before it is auto-deleted in 7 days.</li>
+          <li>Dock PC is expanded: a chat with an unread message blinks.</li>
+          <li>GM Name Color: pick your own color for GM names in chat.</li>
+        </ul>
+        <h4 class="fx">Bugs Fixed</h4>
+        <ul>
+          <li>Alliance Chat no longer blinks tan.</li>
+          <li>Dock PC: the Send button works again, and closing an empty chat no longer dims the open one.</li>
+          <li>Mail and notification results show real town and place names.</li>
+          <li>Army page buttons follow your theme.</li>
+        </ul>
+      </div>
+    </details>
     <ul class="feat">
       <li><b>Dark-Themed UI</b> Eight themes, plenty of options to customize to your preferences.</li>
       <li><b>Dashboard</b> All-in-one empire and inventory management view. After you update each city, see which cities are running negative and when each one will run out of resources. Code Red flags the key resources you are running low on and shows them on your City Grid cards too. <a class="how" href="dashboard/"><canvas class="mc" aria-hidden="true"></canvas><span>How to use the Dashboard &rsaquo;</span></a></li>
       <li><b>Prestige Send, Trade Send and Hub Send</b> Single click to send (instead of 2 clicks as with DurcTools) with improved UI. One-click to send per city. Or bookmark your frequent sends as presets. Send from city or hub. <a class="how" href="trade-send/"><canvas class="mc" aria-hidden="true"></canvas><span>How to use Trade Send &rsaquo;</span></a></li>
       <li><b>City Grid</b> Use the theme-centered City Grid. Credit to <a href="https://bazoon.town/r/userscripts/" target="_blank" rel="noopener">Bazoon</a>, whose Town Dropdown Rework started the idea; his standalone version is on his page.</li>
       <li><b>City Tools</b> <b class="sub">Pop Requirements</b> The population each city needs (corrections updated Nov 2026), with a copy button for Excel. <b class="sub">Building Levels</b> Display your current building level to track your city building. Customizable in your choice of color, border, shape and opacity in Settings.</li>
-      <li><b>Map Tools</b> <b class="sub">Notes</b> Add notes to any square of the World Map. <b class="sub">Radius Circles</b> Display the 5-square and 10-square radius around your cities. <b class="sub">Check Distance</b> Check the distance from any square to all your cities. <b class="sub">Map Scanner</b> Scan the map to find the plots you want, such as high food or high wood. Click to select squares on the map to see their basic resources added up and to analyze sovereignty. A great tool for anyone who wants to optimize sovereignty. <b class="sub">Distance Calculator</b> Select two squares with a simple click and quickly calculate the distance between them.</li>
+      <li><b>Map Tools</b> <b class="sub">Notes</b> Add notes to any square of the World Map. <b class="sub">Radius Circles</b> Display the 5-square and 10-square radius around your cities. <b class="sub">Check Distance</b> Check the distance from any square to all your cities. <b class="sub">Map Scanner</b> Scan the map to find the plots you want, such as high food or high wood. Click to select squares on the map to see their basic resources added up and to analyze sovereignty. A great tool for anyone who wants to optimize sovereignty.</li>
       <li><b>Search Mail and Notifications</b> Search your mail and notifications.</li>
       <li><b>Pin Spells</b> Pin spells on the Cast Spell page. Credit to <a href="https://bazoon.town/r/userscripts/" target="_blank" rel="noopener">Bazoon</a> for the original Magic Pinning; his standalone version is on his page.</li>
-      <li><b>Marauder Calculator (Beta)</b> Use the updated Marauder Calculator for hunting. The Marauder Calculator is included in collaboration with Bolism and with his permission.</li>
+      <li><b>Calculators</b> <b class="sub">Marauder Calculator (Beta)</b> Use the updated Marauder Calculator for hunting. The Marauder Calculator is included in collaboration with Bolism and with his permission. <b class="sub">Distance Calculator</b> Select two squares with a simple click and quickly calculate the distance between them. <b class="sub">Forment Unrest Calculator</b> Work out the research and gold cost to remove sovereignty from a square. <b class="sub">Optimize Vans</b> Optimize your building: find the optimal van sets it takes to bring every building in a city to Level 20. Click to Prestige Send to use the optimized distribution for your current city build.</li>
+      <li><b>Military Presets</b> Set naming presets for new armies, divisions and commanders. Open it from the Presets button on the Military pages.</li>
       <li><b>Dock PC</b> Dock your private chats into a Chat tab. It's no longer a floating mess. Switch it on in Settings.</li>
     </ul>
     <div class="stats">
